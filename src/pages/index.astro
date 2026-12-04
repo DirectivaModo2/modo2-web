@@ -88,14 +88,46 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
     <!-- 9. Formulario -->
     <section id="formulario" class="border-technical p-8">
         <h2 class="text-2xl mb-6 text-white uppercase">Preinscripción</h2>
-        <form class="grid gap-4">
-            <input type="text" placeholder="Nombre / Indicativo" class="bg-[#090A0D] p-3 border-technical" />
-            <select class="bg-[#090A0D] p-3 border-technical text-[#D1D5DB]">
+        <form id="preinscripcionForm" class="grid gap-4">
+            <input type="text" name="nombre" placeholder="Nombre / Indicativo" class="bg-[#090A0D] p-3 border-technical" required />
+            <input type="email" name="email" placeholder="Email" class="bg-[#090A0D] p-3 border-technical" required />
+            <input type="text" name="telefono" placeholder="Teléfono" class="bg-[#090A0D] p-3 border-technical" />
+            <input type="text" name="provincia" placeholder="Provincia" class="bg-[#090A0D] p-3 border-technical" />
+            <select name="tipo" class="bg-[#090A0D] p-3 border-technical text-[#D1D5DB]">
                 <option value="fundador">Socio Fundador</option>
                 <option value="patrocinador">Patrocinador</option>
+                <option value="duda">Tengo una duda</option>
             </select>
+            <input type="text" name="modalidad" placeholder="Modalidad / Empresa" class="bg-[#090A0D] p-3 border-technical" />
+            <textarea name="info" placeholder="Información adicional" class="bg-[#090A0D] p-3 border-technical"></textarea>
             <button type="submit" class="bg-[#f5d033] text-[#090A0D] p-4 uppercase font-bold hover:bg-white transition">Enviar solicitud</button>
         </form>
+        <div id="mensajeEstado" class="mt-4 text-sm hidden"></div>
+
+        <script>
+            document.getElementById('preinscripcionForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData.entries());
+                const estado = document.getElementById('mensajeEstado');
+
+                estado.classList.remove('hidden');
+                estado.innerText = 'Enviando...';
+
+                const response = await fetch('/api/solicitud', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    estado.innerText = 'Solicitud enviada correctamente.';
+                    e.target.reset();
+                } else {
+                    estado.innerText = 'Error al enviar. Inténtalo de nuevo.';
+                }
+            });
+        </script>
     </section>
   </main>
 
