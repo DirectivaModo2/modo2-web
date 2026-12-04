@@ -19,14 +19,10 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
   </style>
 </head>
 <body class="text-[#D1D5DB]">
-  <!-- TOP BANNER -->
-  <div class="fixed top-0 left-0 right-0 z-50 bg-[#f5d033] text-[#090A0D] text-[10px] md:text-xs p-1.5 text-center font-bold uppercase tracking-widest border-b border-technical">
-    CONVOCATORIA DE LANZAMIENTO: Solo 32 plazas disponibles para Socios Fundadores | Nuevo campo de vuelo en Aragón (Sede 00) · Cuota 50 €/año sin matrícula.
-  </div>
 
-  <div class="flex pt-8">
-    <!-- SIDEBAR -->
-    <aside class="hidden lg:block w-64 fixed left-0 top-8 bottom-0 bg-[#0B0C0F] border-r border-technical p-6">
+  <!-- SIDEBAR + MAIN -->
+  <div class="lg:flex">
+    <aside class="hidden lg:block w-64 fixed left-0 top-0 bottom-0 bg-[#0B0C0F] border-r border-technical p-6 flex flex-col z-50">
         <img src="/logo-m2.png" alt="Logo MODO 2" class="h-16 mb-8" />
         <div class="mb-8 p-3 border-technical text-xs font-mono">
             <div class="text-[#f5d033]">{siteConfig.plazasOcupadas} / 32</div>
@@ -42,63 +38,78 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
             <a href="#faq" class="block hover:text-[#f5d033]">Preguntas FAQ</a>
             <a href="#formulario" class="block hover:text-[#f5d033]">Inscripción</a>
         </nav>
-        <a href={siteConfig.urlAccesoSocios} class="block border border-[#f5d033] text-[#f5d033] px-4 py-3 text-center font-bold uppercase hover:bg-[#f5d033] hover:text-[#090A0D] transition">Acceso Socios / App</a>
+        <a href={siteConfig.urlAccesoSocios} class="mt-auto block border border-[#f5d033] text-[#f5d033] px-4 py-3 text-center font-bold uppercase hover:bg-[#f5d033] hover:text-[#090A0D] transition">Acceso Socios / App</a>
     </aside>
 
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 lg:ml-64 p-6 sm:p-10 max-w-5xl mx-auto space-y-16">
+    <main class="flex-1 lg:ml-64 p-6 sm:p-10 max-w-7xl mx-auto space-y-24">
+        <!-- TOP BANNER (Móvil) -->
+        <div class="lg:hidden bg-[#f5d033] text-[#090A0D] text-[10px] p-2 text-center font-bold uppercase">
+            32 PLAZAS SOCIOS FUNDADORES · SEDE 00 ARAGÓN
+        </div>
 
         <!-- HERO -->
-        <header id="inicio" class="relative min-h-[600px] flex items-center p-6 border-technical overflow-hidden bg-[#12141A]">
-            <video src={siteConfig.media.heroVideo} poster={siteConfig.media.heroPoster} autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-20"></video>
-            <div class="relative z-10">
-                <p class="text-[#f5d033] font-mono text-sm mb-4">ASOCIACIÓN DE USUARIOS DE DRONES · SEDE EN ARAGÓN</p>
-                <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 uppercase">Vuela fuerte.<br>Vuela legal.</h1>
-                <p class="text-xl mb-8 max-w-2xl">Estrena nuestro nuevo campo de vuelo en Aragón (Sede 00) y conviértete en uno de los 32 Socios Fundadores. Únete a la primera hornada oficial de ASOCIACIÓN MODO 2: instalaciones propias para volar con seguridad, eventos nacionales y distintivo único numerado por 50 €/año (sin cuota de inscripción).</p>
-                <div class="flex flex-wrap gap-4 mb-8">
+        <header id="inicio" class="grid lg:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6">
+                <p class="text-[#f5d033] font-mono text-sm">ASOCIACIÓN DE USUARIOS DE DRONES · SEDE EN ARAGÓN</p>
+                <h1 class="text-6xl md:text-8xl font-bold text-white uppercase leading-none">Vuela fuerte.<br>Vuela legal.</h1>
+                <p class="text-lg">Estrena nuestro nuevo campo de vuelo en Aragón (Sede 00) y conviértete en uno de los 32 Socios Fundadores. Únete a la primera hornada oficial de ASOCIACIÓN MODO 2: instalaciones propias para volar con seguridad, eventos nacionales y distintivo único numerado por 50 €/año (sin cuota de inscripción).</p>
+                <div class="flex flex-wrap gap-4">
                     <a href="#formulario" class="bg-[#f5d033] text-[#090A0D] px-8 py-4 font-bold uppercase hover:bg-white transition">Reservar plaza fundador</a>
                     <a href="#patrocinadores" class="border border-technical px-8 py-4 uppercase hover:bg-[#26282E] transition">Patrocinadores</a>
                 </div>
-                <p class="font-mono text-xs opacity-60">Plazas estrictamente limitadas a 32 miembros · Abierto a pilotos de toda España</p>
+            </div>
+            <div class="border-technical p-2 bg-[#12141A]">
+                <video src={siteConfig.media.heroVideo} poster={siteConfig.media.heroPoster} autoplay muted loop playsinline class="aspect-video w-full object-cover border-technical"></video>
             </div>
         </header>
 
-        <!-- FUNDADORES -->
-        <section id="fundadores" class="space-y-8">
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="border-technical p-6"><h3>100% LEGALES, 0% ABURRIDOS</h3><p class="text-sm">Vuelo regulado bajo marco AESA sin perder la esencia FPV.</p></div>
-                <div class="border-technical p-6"><h3>COMUNIDAD Y TALLERES</h3><p class="text-sm">Bancadas de soldadura, ajuste de Betaflight y acceso a nuestra plataforma digital.</p></div>
-                <div class="border-technical p-6"><h3>PROYECTO SEDE 00</h3><p class="text-sm">Nuestro propio espacio en Aragón pensado por y para pilotos.</p></div>
+        <!-- SOCIOS FUNDADORES -->
+        <section id="fundadores" class="grid lg:grid-cols-2 gap-8 items-center border-technical p-8 bg-[#12141A]">
+            <div class="space-y-6">
+                <h2 class="text-4xl">Solo 32 Socios Fundadores</h2>
+                <p>Nuestra cuota de 50 €/año (sin matrícula) es la tarifa justa para todos. Pero los 32 primeros formarán el núcleo inaugural.</p>
+                <div class="w-full bg-[#26282E] h-4"><div class="bg-[#f5d033] h-full" style={`width: ${porcentajeOcupado}%`}></div></div>
+                <p class="font-mono text-sm">Plazas ocupadas: {siteConfig.plazasOcupadas} de 32</p>
             </div>
-            <div class="border-technical p-8 bg-[#12141A]">
-                <h2 class="text-4xl uppercase mb-6">Solo 32 Socios Fundadores</h2>
-                <p class="mb-6">Nuestra cuota de 50 €/año (sin matrícula) es la tarifa justa para todos. Pero los 32 primeros formarán el núcleo inaugural.</p>
-                <div class="w-full bg-[#26282E] h-4 mb-2"><div class="bg-[#f5d033] h-full" style={`width: ${porcentajeOcupado}%`}></div></div>
-                <p class="font-mono text-xs mb-8">Plazas ocupadas: {siteConfig.plazasOcupadas} de 32</p>
-                <div class="grid md:grid-cols-2 gap-4 font-mono text-xs">
-                    <div class="border-technical p-4">1. #01-32 DISTINTIVO ÚNICO + REGALOS BIENVENIDA</div>
-                    <div class="border-technical p-4">2. ACCESO DÍA 1 A SEDE 00</div>
-                    <div class="border-technical p-4">3. VOZ EN LOS INICIOS (CIRCUITOS/ACTIVIDADES)</div>
-                    <div class="border-technical p-4">4. CUOTA TRANSPARENTE 50€/AÑO SIN MATRÍCULA</div>
-                </div>
+            <div class="grid grid-cols-2 gap-4 font-mono text-xs">
+                <div class="border-technical p-4">01 // DISTINTIVO #01–#32<br>Acreditación, parche y regalos.</div>
+                <div class="border-technical p-4">02 // ACCESO DÍA 1<br>Estreno de Sede 00.</div>
+                <div class="border-technical p-4">03 // VOZ EN EL CLUB<br>Propuestas de circuitos.</div>
+                <div class="border-technical p-4">04 // 50€/AÑO · 0€ MATRÍCULA<br>Cuota transparente.</div>
             </div>
         </section>
 
         <!-- SEDE 00 -->
-        <section id="sede00">
-            <h2 class="text-4xl uppercase mb-6">Proyecto Sede 00</h2>
-            <div class="grid md:grid-cols-2 gap-6 mb-8">
-                <video src={siteConfig.media.reelVideo} autoplay muted loop playsinline class="aspect-video w-full border-technical object-cover"></video>
-                <div class="grid grid-cols-2 gap-4">
-                    {siteConfig.media.fotos.map(foto => <img src={foto} class="w-full h-32 object-cover border-technical" />)}
+        <section id="sede00" class="grid lg:grid-cols-2 gap-8">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="border-technical p-4">ZONA FPV & RACING (PRÓXIMAMENTE)</div>
+                <div class="border-technical p-4">ZONA DRONES ESTABILIZADOS (PRÓXIMAMENTE)</div>
+                <div class="border-technical p-4">BOXES Y CARGA (PRÓXIMAMENTE)</div>
+                <div class="border-technical p-4">ENTORNO REGULADO AESA</div>
+                <div class="col-span-2 grid grid-cols-3 gap-2">
+                    {siteConfig.media.fotos.map(foto => <img src={foto} class="h-32 w-full object-cover border-technical" />)}
                 </div>
             </div>
-            <div class="grid md:grid-cols-2 gap-4 text-sm font-mono">
-                <div class="border-technical p-4">UBICACIÓN ESTRATÉGICA ARAGÓN</div>
-                <div class="border-technical p-4">ZONAS DIFERENCIADAS (5", CINEWHOOP)</div>
-                <div class="border-technical p-4">BOXES Y CARGA</div>
-                <div class="border-technical p-4">ENTORNO REGULADO AESA</div>
+            <div class="space-y-6">
+                <h2 class="text-4xl">Un espacio pensado por y para pilotos en Aragón</h2>
+                <p>Estamos ultimando la puesta a punto de Sede 00. Ubicación estratégica, zonas diferenciadas, boxes y total seguridad regulatoria.</p>
+                <video src={siteConfig.media.reelVideo} autoplay muted loop playsinline class="aspect-[9/16] w-full max-w-sm border-technical object-cover"></video>
             </div>
+        </section>
+
+        <!-- CUOTA -->
+        <section id="cuota" class="grid md:grid-cols-2 gap-8 border-technical p-8">
+            <div class="space-y-6">
+                <h2 class="text-4xl">Qué incluye tu cuota (50 €/año · 0 € matrícula)</h2>
+                <p>Preparando App/Juego MODO 2 (Próximamente).</p>
+            </div>
+            <ul class="font-mono text-sm space-y-2">
+                <li>• USO REGULADO DE SEDE 00</li>
+                <li>• QUEDADAS Y TALLERES (PRÓXIMAMENTE)</li>
+                <li>• GRUPO PRIVADO (ACTIVO)</li>
+                <li>• ASESORAMIENTO AESA/SEGUROS</li>
+                <li>• DESCUENTOS CON COLABORADORES (EN GESTIÓN)</li>
+            </ul>
         </section>
 
         <!-- FORMULARIO -->
@@ -110,9 +121,9 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
                 <input type="text" name="telefono" placeholder="Teléfono / WhatsApp" class="bg-[#090A0D] p-3 border-technical" />
                 <input type="text" name="provincia" placeholder="Provincia / Localidad" class="bg-[#090A0D] p-3 border-technical" />
                 <select name="tipo" class="bg-[#090A0D] p-3 border-technical text-[#D1D5DB]">
-                    <option value="fundador">Quiero reservar mi plaza de Socio Fundador (50€/año)</option>
-                    <option value="patrocinador">Quiero ser Patrocinador / Colaborador</option>
-                    <option value="duda">Tengo una duda antes de apuntarme</option>
+                    <option value="fundador">Socio Fundador (50€/año)</option>
+                    <option value="patrocinador">Patrocinador / Colaborador</option>
+                    <option value="duda">Tengo una duda</option>
                 </select>
                 <input type="text" name="modalidad" placeholder="Dron / Empresa" class="bg-[#090A0D] p-3 border-technical" />
                 <textarea name="info" placeholder="Información adicional" class="bg-[#090A0D] p-3 border-technical col-span-2"></textarea>
@@ -120,14 +131,30 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
                 <button type="submit" class="bg-[#f5d033] text-[#090A0D] p-4 uppercase font-bold col-span-2 hover:bg-white transition">Enviar solicitud</button>
             </form>
             <div id="mensajeEstado" class="mt-4 text-sm hidden"></div>
-        </script>
+            <script>
+                document.getElementById('preinscripcionForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    const data = Object.fromEntries(formData.entries());
+                    const estado = document.getElementById('mensajeEstado');
+                    estado.classList.remove('hidden');
+                    estado.innerText = 'Enviando...';
+                    const response = await fetch('/api/solicitud', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (response.ok) { estado.innerText = 'Solicitud enviada. ¡Te contactaremos!'; e.target.reset(); }
+                    else { estado.innerText = 'Error al enviar. Inténtalo de nuevo.'; }
+                });
+            </script>
         </section>
 
         <!-- FOOTER -->
-        <footer class="text-xs text-[#4B5563] font-mono border-t border-technical pt-8">
+        <footer class="text-xs text-[#4B5563] font-mono border-t border-technical pt-8 pb-12">
             <p>{siteConfig.legal.nombre} | NIF {siteConfig.legal.nif} | Reg. Aragón {siteConfig.legal.registro}</p>
             <p>Domicilio Social: {siteConfig.legal.domicilio}</p>
-            <div class="flex gap-4 mt-4">
+            <div class="flex gap-4 mt-4 text-[#D1D5DB]">
                 <a href="#">Aviso Legal</a> <a href="#">Privacidad</a> <a href="#">Cookies</a>
             </div>
         </footer>
