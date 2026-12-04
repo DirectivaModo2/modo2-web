@@ -1,0 +1,108 @@
+---
+import { siteConfig } from '../config/site.ts';
+const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
+const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) * 100;
+---
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>ASOCIACIÓN MODO 2 | Sede 00</title>
+  <link rel="icon" href="/logo-m2.png" />
+  <style is:global>
+    @tailwind base;
+    @tailwind components;
+    @tailwind utilities;
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Space+Grotesk&family=JetBrains+Mono&display=swap');
+    body { background-color: #090A0D; color: #D1D5DB; font-family: 'Space Grotesk', sans-serif; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .border-technical { border: 1px solid #26282E; }
+  </style>
+</head>
+<body class="text-[#D1D5DB]">
+  <!-- 1. Top Bar + Navbar -->
+  <div class="bg-[#f5d033] text-[#090A0D] text-xs p-2 text-center font-bold uppercase tracking-widest">
+    32 PLAZAS SOCIOS FUNDADORES · SEDE 00 ARAGÓN
+  </div>
+  <nav class="flex items-center justify-between p-6 border-b border-technical">
+    <img src="/logo-m2.png" alt="Logo MODO 2" class="h-10" />
+    <a href={siteConfig.urlAccesoSocios} class="border border-technical px-4 py-2 hover:bg-[#26282E] transition">ACCESO SOCIOS</a>
+  </nav>
+
+  <!-- 2. Hero Section -->
+  <header class="relative h-screen flex items-center p-6 border-b border-technical overflow-hidden">
+    <video src={siteConfig.media.heroVideo} poster={siteConfig.media.heroPoster} autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-40"></video>
+    <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="text-7xl font-bold text-white mb-6 uppercase">Estrena Sede 00</h1>
+        <p class="text-xl mb-8">Únete a los 32 Socios Fundadores de ASOCIACIÓN MODO 2.</p>
+        <div class="flex gap-4">
+            <a href="#formulario" class="bg-[#f5d033] text-[#090A0D] px-6 py-3 font-bold uppercase hover:bg-white transition">Reservar plaza</a>
+            <a href="#patrocinadores" class="border border-technical px-6 py-3 uppercase hover:bg-[#26282E]">Patrocinadores</a>
+        </div>
+        <div class="mt-8 font-mono text-xs">Plazas ocupadas: {siteConfig.plazasOcupadas} / {siteConfig.totalPlazas}</div>
+      </div>
+      <div class="border-technical p-8 text-xs font-mono">
+        <div class="mb-4">SYS: ARMED | LOC: ZARAGOZA | OSD: MODO2</div>
+        <div class="w-64 h-32 border-2 border-[#26282E] flex justify-between p-4 relative">
+            <div class="flex flex-col justify-between"><span>THR</span><span>YAW</span></div>
+            <div class="flex flex-col justify-between items-end"><span>PIT</span><span>ROL</span></div>
+            <div class="absolute inset-0 flex items-center justify-center text-5xl opacity-20">+</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="p-6">
+    <!-- 3. Socio Fundador Card -->
+    <section class="border-technical p-8 mb-12 bg-[#12141A]">
+        <h2 class="text-3xl uppercase mb-6">Tarjeta Socio Fundador #01–#32</h2>
+        <div class="grid md:grid-cols-4 gap-4 font-mono text-sm">
+            <div class="border-technical p-4">1. Distintivo Numerado</div>
+            <div class="border-technical p-4">2. Acceso Día 1</div>
+            <div class="border-technical p-4">3. Voz en inicios</div>
+            <div class="border-technical p-4">4. Cuota 50€/año</div>
+        </div>
+    </section>
+
+    <!-- 4. SEDE 00 // ZONAS DE VUELO -->
+    <section class="mb-12">
+        <h2 class="text-3xl uppercase mb-6">SEDE 00 // ZONAS DE VUELO</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <video src={siteConfig.media.reelVideo} autoplay muted loop playsinline class="w-full aspect-[9/16] border-technical object-cover"></video>
+            <div class="grid grid-cols-1 gap-4">
+                {siteConfig.media.fotos.map(foto => (
+                    <img src={foto} class="w-full h-64 object-cover border-technical" />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- 5-8 Placeholder (Sponsors, Qué incluye, FAQ...) -->
+    <section id="patrocinadores" class="border-technical p-8 mb-12">
+        <h2 class="text-3xl uppercase mb-6">Sponsors & Partners</h2>
+        <div class="h-32 border-technical flex items-center justify-center">ESPACIO PARA LOGOS</div>
+    </section>
+
+    <!-- 9. Formulario -->
+    <section id="formulario" class="border-technical p-8">
+        <h2 class="text-2xl mb-6 text-white uppercase">Preinscripción</h2>
+        <form class="grid gap-4">
+            <input type="text" placeholder="Nombre / Indicativo" class="bg-[#090A0D] p-3 border-technical" />
+            <select class="bg-[#090A0D] p-3 border-technical text-[#D1D5DB]">
+                <option value="fundador">Socio Fundador</option>
+                <option value="patrocinador">Patrocinador</option>
+            </select>
+            <button type="submit" class="bg-[#f5d033] text-[#090A0D] p-4 uppercase font-bold hover:bg-white transition">Enviar solicitud</button>
+        </form>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="p-6 border-t border-technical text-xs text-[#4B5563] font-mono">
+    <p>{siteConfig.legal.nombre} | NIF {siteConfig.legal.nif} | Reg. Aragón {siteConfig.legal.registro}</p>
+    <p>Domicilio Social: {siteConfig.legal.domicilio}</p>
+  </footer>
+</body>
+</html>
