@@ -7,15 +7,13 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
-  <title>ASOCIACIÓN MODO 2 | Sede 00</title>
+  <title>ASOCIACIÓN MODO 2 | Vuela fuerte. Vuela legal.</title>
   <link rel="icon" href="/logo-m2.png" />
   <style is:global>
-    @tailwind base;
-    @tailwind components;
-    @tailwind utilities;
-    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Space+Grotesk&family=JetBrains+Mono&display=swap');
+    @tailwind base; @tailwind components; @tailwind utilities;
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono&display=swap');
     body { background-color: #090A0D; color: #D1D5DB; font-family: 'Space Grotesk', sans-serif; }
-    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     .border-technical { border: 1px solid #26282E; }
   </style>
@@ -23,52 +21,58 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
 <body class="text-[#D1D5DB]">
   <!-- 1. Top Bar + Navbar -->
   <div class="bg-[#f5d033] text-[#090A0D] text-xs p-2 text-center font-bold uppercase tracking-widest">
-    32 PLAZAS SOCIOS FUNDADORES · SEDE 00 ARAGÓN
+    32 PLAZAS SOCIOS FUNDADORES · SEDE 00 ARAGÓN · CUOTA 50 €/AÑO SIN MATRÍCULA
   </div>
   <nav class="flex items-center justify-between p-6 border-b border-technical">
     <img src="/logo-m2.png" alt="Logo MODO 2" class="h-10" />
-    <a href={siteConfig.urlAccesoSocios} class="border border-technical px-4 py-2 hover:bg-[#26282E] transition">ACCESO SOCIOS</a>
+    <div class="hidden md:flex gap-6 font-mono text-xs uppercase">
+        <a href="#fundadores" class="hover:text-[#f5d033]">32 Fundadores</a>
+        <a href="#sede00" class="hover:text-[#f5d033]">Sede 00</a>
+        <a href="#patrocinadores" class="hover:text-[#f5d033]">Patrocinadores</a>
+        <a href="#faq" class="hover:text-[#f5d033]">FAQ</a>
+    </div>
+    <a href={siteConfig.urlAccesoSocios} class="border border-technical px-4 py-2 hover:bg-[#26282E] transition text-xs font-mono">ACCESO SOCIOS</a>
   </nav>
 
-  <!-- 2. Hero Section -->
-  <header class="relative h-screen flex items-center p-6 border-b border-technical overflow-hidden">
+  <!-- 2. Hero -->
+  <header class="relative min-h-screen flex items-center p-6 border-b border-technical overflow-hidden">
     <video src={siteConfig.media.heroVideo} poster={siteConfig.media.heroPoster} autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-40"></video>
-    <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <h1 class="text-7xl font-bold text-white mb-6 uppercase">Estrena Sede 00</h1>
-        <p class="text-xl mb-8">Únete a los 32 Socios Fundadores de ASOCIACIÓN MODO 2.</p>
-        <div class="flex gap-4">
-            <a href="#formulario" class="bg-[#f5d033] text-[#090A0D] px-6 py-3 font-bold uppercase hover:bg-white transition">Reservar plaza</a>
-            <a href="#patrocinadores" class="border border-technical px-6 py-3 uppercase hover:bg-[#26282E]">Patrocinadores</a>
+    <div class="relative z-10 max-w-4xl">
+        <p class="text-[#f5d033] font-mono text-sm mb-4">ASOCIACIÓN DE USUARIOS DE DRONES · SEDE EN ARAGÓN</p>
+        <h1 class="text-7xl md:text-9xl font-bold text-white mb-6 leading-none">VUELA FUERTE.<br>VUELA LEGAL.</h1>
+        <p class="text-xl mb-8 max-w-2xl">Estrena Sede 00 y conviértete en uno de los 32 Socios Fundadores. 50 €/año (sin matrícula).</p>
+        <div class="flex flex-wrap gap-4">
+            <button onclick="document.querySelector('#formulario').scrollIntoView(); document.querySelector('[name=tipo]').value='fundador';" class="bg-[#f5d033] text-[#090A0D] px-8 py-4 font-bold uppercase hover:bg-white transition">Reservar plaza fundador</button>
+            <a href="#patrocinadores" class="border border-technical px-8 py-4 uppercase hover:bg-[#26282E] transition">Patrocinadores</a>
         </div>
-        <div class="mt-8 font-mono text-xs">Plazas ocupadas: {siteConfig.plazasOcupadas} / {siteConfig.totalPlazas}</div>
-      </div>
-      <div class="border-technical p-8 text-xs font-mono">
-        <div class="mb-4">SYS: ARMED | LOC: ZARAGOZA | OSD: MODO2</div>
-        <div class="w-64 h-32 border-2 border-[#26282E] flex justify-between p-4 relative">
-            <div class="flex flex-col justify-between"><span>THR</span><span>YAW</span></div>
-            <div class="flex flex-col justify-between items-end"><span>PIT</span><span>ROL</span></div>
-            <div class="absolute inset-0 flex items-center justify-center text-5xl opacity-20">+</div>
-        </div>
-      </div>
+        <p class="mt-8 font-mono text-xs opacity-60">32 plazas fundadoras · Abierto a pilotos de toda España</p>
     </div>
   </header>
 
   <main class="p-6">
-    <!-- 3. Socio Fundador Card -->
-    <section class="border-technical p-8 mb-12 bg-[#12141A]">
-        <h2 class="text-3xl uppercase mb-6">Tarjeta Socio Fundador #01–#32</h2>
-        <div class="grid md:grid-cols-4 gap-4 font-mono text-sm">
-            <div class="border-technical p-4">1. Distintivo Numerado</div>
-            <div class="border-technical p-4">2. Acceso Día 1</div>
-            <div class="border-technical p-4">3. Voz en inicios</div>
-            <div class="border-technical p-4">4. Cuota 50€/año</div>
+    <!-- 3. Rollo MODO 2 + Fundadores -->
+    <section id="fundadores" class="mb-12">
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="border-technical p-6"><h3>100% LEGALES</h3><p>0% ABURRIDOS</p></div>
+            <div class="border-technical p-6"><h3>COMUNIDAD</h3><p>TALLERES Y APP/JUEGO</p></div>
+            <div class="border-technical p-6"><h3>SEDE 00</h3><p>PROYECTO ARAGÓN</p></div>
+        </div>
+        <div class="border-technical p-8 bg-[#12141A]">
+            <h2 class="text-4xl mb-6">Solo 32 Socios Fundadores</h2>
+            <div class="w-full bg-[#26282E] h-6 mb-2"><div class="bg-[#f5d033] h-full" style={`width: ${(siteConfig.plazasOcupadas / siteConfig.totalPlazas) * 100}%`}></div></div>
+            <p class="font-mono text-sm mb-8">Plazas ocupadas: {siteConfig.plazasOcupadas} / {siteConfig.totalPlazas}</p>
+            <div class="grid md:grid-cols-4 gap-4 font-mono text-sm">
+                <div class="border-technical p-4">#01-32 DISTINTIVO ÚNICO</div>
+                <div class="border-technical p-4">ACCESO DÍA 1 SEDE 00</div>
+                <div class="border-technical p-4">VOZ EN LOS INICIOS</div>
+                <div class="border-technical p-4">50€/AÑO SIN MATRÍCULA</div>
+            </div>
         </div>
     </section>
 
-    <!-- 4. SEDE 00 // ZONAS DE VUELO -->
-    <section class="mb-12">
-        <h2 class="text-3xl uppercase mb-6">SEDE 00 // ZONAS DE VUELO</h2>
+    <!-- 4. Sede 00 -->
+    <section id="sede00" class="mb-12">
+        <h2 class="text-4xl mb-6">SEDE 00 // ZONAS DE VUELO</h2>
         <div class="grid md:grid-cols-2 gap-6">
             <video src={siteConfig.media.reelVideo} autoplay muted loop playsinline class="w-full aspect-[9/16] border-technical object-cover"></video>
             <div class="grid grid-cols-1 gap-4">
@@ -79,53 +83,45 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
         </div>
     </section>
 
-    <!-- 5-8 Placeholder (Sponsors, Qué incluye, FAQ...) -->
+    <!-- 5-8: Qué incluye, Patrocinadores, Pasos, FAQ (Resumido para brevedad) -->
     <section id="patrocinadores" class="border-technical p-8 mb-12">
-        <h2 class="text-3xl uppercase mb-6">Sponsors & Partners</h2>
+        <h2 class="text-4xl mb-6">Sponsors & Partners</h2>
         <div class="h-32 border-technical flex items-center justify-center">ESPACIO PARA LOGOS</div>
     </section>
 
     <!-- 9. Formulario -->
-    <section id="formulario" class="border-technical p-8">
-        <h2 class="text-2xl mb-6 text-white uppercase">Preinscripción</h2>
-        <form id="preinscripcionForm" class="grid gap-4">
+    <section id="formulario" class="border-technical p-8 mb-12">
+        <h2 class="text-3xl mb-6 text-white uppercase">Preinscripción</h2>
+        <form id="preinscripcionForm" class="grid gap-4 md:grid-cols-2">
             <input type="text" name="nombre" placeholder="Nombre / Indicativo" class="bg-[#090A0D] p-3 border-technical" required />
             <input type="email" name="email" placeholder="Email" class="bg-[#090A0D] p-3 border-technical" required />
-            <input type="text" name="telefono" placeholder="Teléfono" class="bg-[#090A0D] p-3 border-technical" />
-            <input type="text" name="provincia" placeholder="Provincia" class="bg-[#090A0D] p-3 border-technical" />
+            <input type="text" name="telefono" placeholder="Teléfono / WhatsApp" class="bg-[#090A0D] p-3 border-technical" />
+            <input type="text" name="provincia" placeholder="Provincia / Localidad" class="bg-[#090A0D] p-3 border-technical" />
             <select name="tipo" class="bg-[#090A0D] p-3 border-technical text-[#D1D5DB]">
-                <option value="fundador">Socio Fundador</option>
-                <option value="patrocinador">Patrocinador</option>
+                <option value="fundador">Socio Fundador (50€/año)</option>
+                <option value="patrocinador">Patrocinador / Colaborador</option>
                 <option value="duda">Tengo una duda</option>
             </select>
-            <input type="text" name="modalidad" placeholder="Modalidad / Empresa" class="bg-[#090A0D] p-3 border-technical" />
-            <textarea name="info" placeholder="Información adicional" class="bg-[#090A0D] p-3 border-technical"></textarea>
-            <button type="submit" class="bg-[#f5d033] text-[#090A0D] p-4 uppercase font-bold hover:bg-white transition">Enviar solicitud</button>
+            <input type="text" name="modalidad" placeholder="Dron / Empresa" class="bg-[#090A0D] p-3 border-technical" />
+            <textarea name="info" placeholder="Información adicional" class="bg-[#090A0D] p-3 border-technical col-span-2"></textarea>
+            <button type="submit" class="bg-[#f5d033] text-[#090A0D] p-4 uppercase font-bold col-span-2 hover:bg-white transition">Enviar solicitud</button>
         </form>
         <div id="mensajeEstado" class="mt-4 text-sm hidden"></div>
-
         <script>
             document.getElementById('preinscripcionForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const formData = new FormData(e.target);
                 const data = Object.fromEntries(formData.entries());
                 const estado = document.getElementById('mensajeEstado');
-
                 estado.classList.remove('hidden');
                 estado.innerText = 'Enviando...';
-
                 const response = await fetch('/api/solicitud', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
-
-                if (response.ok) {
-                    estado.innerText = 'Solicitud enviada correctamente.';
-                    e.target.reset();
-                } else {
-                    estado.innerText = 'Error al enviar. Inténtalo de nuevo.';
-                }
+                if (response.ok) { estado.innerText = 'Solicitud enviada. ¡Te contactaremos!'; e.target.reset(); }
+                else { estado.innerText = 'Error al enviar. Inténtalo de nuevo.'; }
             });
         </script>
     </section>
@@ -135,6 +131,9 @@ const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) *
   <footer class="p-6 border-t border-technical text-xs text-[#4B5563] font-mono">
     <p>{siteConfig.legal.nombre} | NIF {siteConfig.legal.nif} | Reg. Aragón {siteConfig.legal.registro}</p>
     <p>Domicilio Social: {siteConfig.legal.domicilio}</p>
+    <div class="flex gap-4 mt-4">
+        <a href="#">Aviso Legal</a> <a href="#">Privacidad</a> <a href="#">Cookies</a>
+    </div>
   </footer>
 </body>
 </html>
