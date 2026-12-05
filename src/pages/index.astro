@@ -33,9 +33,15 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
     </aside>
 
     <main class="flex-1 lg:ml-64">
-        <header id="inicio" class="h-screen flex items-center justify-center bg-gray-900 text-white p-6">
-            <div class="text-center">
-                <h1 class="text-6xl font-bold mb-6">Vuela fuerte. Vuela legal.</h1>
+        <header id="inicio" class="h-screen flex items-center justify-center bg-gray-900 text-white p-6 relative overflow-hidden">
+            <div class="absolute inset-0">
+                <video id="heroVideo" autoplay muted playsinline class="w-full h-full object-cover">
+                    <source src="/media/sede00-clip-4.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#090A0D]/90 via-[#090A0D]/75 to-[#090A0D]/40"></div>
+            </div>
+            <div class="text-center relative z-10">
+                <h1 class="text-6xl font-bold mb-6 animate-pulse">Vuela en comunidad. Vuela legal.</h1>
                 <div class="flex gap-4 justify-center">
                     <a href="#inscripcion" class="bg-[#f5d033] text-[#090A0D] px-8 py-4 font-bold uppercase">Reservar plaza fundador</a>
                 </div>
@@ -57,6 +63,15 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
     </main>
   </div>
   <script>
+    const videos = ['/media/sede00-clip-4.mp4', '/media/clip-2.mp4', '/media/clip-3.mp4', '/media/sede-00-clip-3.mp4', '/media/sede-00-clip-4.mp4', '/media/sede00-clip-5.mp4'];
+    let currentVideo = 0;
+    const videoElement = document.getElementById('heroVideo') as HTMLVideoElement;
+    videoElement.addEventListener('ended', () => {
+        currentVideo = (currentVideo + 1) % videos.length;
+        videoElement.src = videos[currentVideo];
+        videoElement.play();
+    });
+
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
     });
