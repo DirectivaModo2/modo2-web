@@ -1,0 +1,140 @@
+[
+  {
+    "archivo": "/media/modo-2-1.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "MODO 2 (clip 1, 55.8s total)"
+  },
+  {
+    "archivo": "/media/modo-2-2.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "MODO 2 (clip 2, 55.8s total)"
+  },
+  {
+    "archivo": "/media/sede00-clip-1.mp4",
+    "tipo": "video",
+    "categoria": "sede00",
+    "descripcion": "SEDE 00 (toma 1 de 5, 98.0s total)"
+  },
+  {
+    "archivo": "/media/sede00-clip-2.mp4",
+    "tipo": "video",
+    "categoria": "sede00",
+    "descripcion": "SEDE 00 (toma 2 de 5, 98.0s total)"
+  },
+  {
+    "archivo": "/media/sede00-clip-3.mp4",
+    "tipo": "video",
+    "categoria": "sede00",
+    "descripcion": "SEDE 00 (toma 3 de 5, 98.0s total)"
+  },
+  {
+    "archivo": "/media/sede00-clip-4.mp4",
+    "tipo": "video",
+    "categoria": "sede00",
+    "descripcion": "SEDE 00 (toma 4 de 5, 98.0s total)"
+  },
+  {
+    "archivo": "/media/sede00-clip-5.mp4",
+    "tipo": "video",
+    "categoria": "sede00",
+    "descripcion": "SEDE 00 (toma 5 de 5, 98.0s total)"
+  },
+  {
+    "archivo": "/media/bases-o-soportes-de-anclaje.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "bases o soportes de anclaje"
+  },
+  {
+    "archivo": "/media/imagen-modo-2-en-instagram.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "imagen MODO 2 en instagram"
+  },
+  {
+    "archivo": "/media/imagen-modo-2-en-tiktok.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "imagen MODO 2 en tiktok"
+  },
+  {
+    "archivo": "/media/imagen-de-la-zona-de-pilotos-hay-unas-lonas-generadas-con-ia-que-representan-lo-que-queremos-hacer-realmente.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "imagen de la zona de pilotos, hay unas lonas generadas con IA que representan lo que queremos hacer realmente"
+  },
+  {
+    "archivo": "/media/imagen-estructura-sede-00-4.jpeg",
+    "tipo": "imagen",
+    "categoria": "sede00",
+    "descripcion": "imagen estructura SEDE 00.4"
+  },
+  {
+    "archivo": "/media/imagen-estructura-sede-00-5.jpeg",
+    "tipo": "imagen",
+    "categoria": "sede00",
+    "descripcion": "imagen estructura SEDE 00.5"
+  },
+  {
+    "archivo": "/media/imagen-estructura-sede-00-6.jpeg",
+    "tipo": "imagen",
+    "categoria": "sede00",
+    "descripcion": "imagen estructura SEDE 00.6"
+  },
+  {
+    "archivo": "/media/madera-con-la-que-se-construye-la-estrcutructura.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "madera con la que se construye la estrcutructura"
+  },
+  {
+    "archivo": "/media/parapente-1.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "parapente (clip 1, 33.4s total)"
+  },
+  {
+    "archivo": "/media/parapente-2.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "parapente (clip 2, 33.4s total)"
+  },
+  {
+    "archivo": "/media/presentaci-n-dron-1.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "presentación dron (clip 1, 6.3s total)"
+  },
+  {
+    "archivo": "/media/se-ve-otro-dron-fpv-5-in.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "se ve otro dron fpv 5 in "
+  },
+  {
+    "archivo": "/media/se-ve-un-betafpv-pavo-pico.jpg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "se ve un betafpv pavo pico"
+  },
+  {
+    "archivo": "/media/se-ve-un-dron-fpv-5-in.jpeg",
+    "tipo": "imagen",
+    "categoria": "general",
+    "descripcion": "se ve un dron fpv 5 in"
+  },
+  {
+    "archivo": "/media/vuelo-castillo-1.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "vuelo castillo (clip 1, 64.2s total)"
+  },
+  {
+    "archivo": "/media/vuelo-castillo-2.mp4",
+    "tipo": "video",
+    "categoria": "general",
+    "descripcion": "vuelo castillo (clip 2, 64.2s total)"
+  }
+]
