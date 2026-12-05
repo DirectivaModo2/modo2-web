@@ -1,6 +1,29 @@
 ---
-import { siteConfig } from '../config/site.ts';
+const siteConfig = {
+  plazasOcupadas: 0,
+  totalPlazas: 32,
+  emailContacto: "contacto@modo2.es",
+  emailDirectiva: "directiva@modo2.es",
+  telefonoWhatsapp: "634 474 446",
+  urlAccesoSocios: "https://app.modo2.es",
+  media: {
+    heroVideo: "/media/clip-1.mp4",
+    heroPoster: "/media/hero-poster.jpg",
+    sede00Clips: ["/media/sede00-clip-1.mp4", "/media/sede00-clip-2.mp4", "/media/sede00-clip-3.mp4", "/media/sede00-clip-4.mp4"],
+    sede00Fotos: ["/media/imagen-estructura-sede-00-4.jpeg", "/media/imagen-estructura-sede-00-5.jpeg", "/media/imagen-estructura-sede-00-6.jpeg"],
+    reelVideo: "/media/reel-1.mp4",
+    galeria: ["/media/galeria-1.jpeg", "/media/galeria-2.jpeg", "/media/galeria-3.jpeg", "/media/galeria-4.jpeg", "/media/galeria-5.jpeg", "/media/galeria-6.jpeg", "/media/galeria-7.jpeg", "/media/galeria-8.jpeg"]
+  },
+  legal: {
+    nombre: "ASOCIACIÓN MODO 2",
+    nif: "G26829788",
+    registro: "01-Z-7279-2026",
+    domicilio: "Monzalbarba, Zaragoza"
+  }
+};
 const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
+const porcentajeOcupado = (siteConfig.plazasOcupadas / siteConfig.totalPlazas) * 100;
+const fotos = ["/media/galeria-1.jpeg", "/media/galeria-2.jpeg", "/media/galeria-3.jpeg", "/media/galeria-4.jpeg", "/media/galeria-5.jpeg", "/media/galeria-6.jpeg", "/media/galeria-7.jpeg", "/media/galeria-8.jpeg"];
 ---
 <html lang="es" class="scroll-smooth">
 <head>
@@ -23,9 +46,10 @@ const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
   </style>
 </head>
 <body class="text-[#D1D5DB]">
+
   <div class="lg:flex min-h-screen">
     <!-- Sidebar -->
-    <aside class="hidden lg:block w-64 fixed left-0 top-0 bottom-0 bg-[#0B0C0F] border-r border-technical p-6 flex flex-col z-50">
+    <aside id="sidebar" class="hidden lg:block w-64 fixed left-0 top-0 bottom-0 bg-[#0B0C0F] border-r border-technical p-6 flex flex-col z-50">
         <img src="/logo-m2.png" alt="Logo MODO 2" class="h-16 mb-8" />
         <div class="mb-8 p-3 border-technical text-xs font-mono">
             <div class="text-[#f5d033]">{siteConfig.plazasOcupadas} / 32</div>
@@ -34,14 +58,17 @@ const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
         <nav class="space-y-4 font-mono text-xs uppercase tracking-widest mb-10">
             <a href="#inicio" class="block hover:text-[#f5d033]">Inicio</a>
             <a href="#fundadores" class="block hover:text-[#f5d033]">32 Fundadores</a>
-            <a href="#proyectos" class="block hover:text-[#f5d033]">Sede 00</a>
-            <a href="#cuota" class="block hover:text-[#f5d033]">Cuota 50€/año</a>
+            <a href="#proyectos" class="block hover:text-[#f5d033]">Proyectos y Sede 00</a>
+            <a href="#cifras" class="block hover:text-[#f5d033]">Cifras</a>
+            <a href="#transparencia" class="block hover:text-[#f5d033]">Transparencia</a>
             <a href="#patrocinadores" class="block hover:text-[#f5d033]">Patrocinadores</a>
+            <a href="#faq" class="block hover:text-[#f5d033]">Preguntas FAQ</a>
             <a href="#formulario" class="block hover:text-[#f5d033]">Inscripción</a>
         </nav>
         <a href={siteConfig.urlAccesoSocios} class="mt-auto block border border-[#f5d033] text-[#f5d033] px-4 py-3 text-center font-bold uppercase hover:bg-[#f5d033] hover:text-[#090A0D] transition">Acceso Socios / App</a>
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="flex-1 lg:ml-64 px-6 sm:px-10 py-8 space-y-20 max-w-7xl mx-auto">
         <!-- 1. Top Banner -->
         <div class="bg-[#f5d033] text-[#090A0D] text-[10px] p-2 text-center font-bold uppercase tracking-widest border border-technical">
@@ -53,13 +80,19 @@ const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
             <div class="space-y-6">
                 <p class="text-[#f5d033] font-mono text-sm">Asociación sin ánimo de lucro en Zaragoza · Comunidad FPV y Drones</p>
                 <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 uppercase leading-none">Vuela fuerte.<br>Vuela legal.</h1>
-                <p class="text-lg">Estrena Sede 00 y conviértete en uno de los 32 Socios Fundadores. Únete a la primera hornada oficial: instalaciones propias para volar con seguridad, eventos nacionales y distintivo único por 50 €/año (sin matrícula).</p>
+                <p class="text-lg">Estrena nuestro nuevo campo de vuelo en Aragón (Sede 00) y conviértete en uno de los 32 Socios Fundadores. Únete a la primera hornada oficial de ASOCIACIÓN MODO 2: instalaciones propias para volar con seguridad, eventos nacionales y distintivo único numerado por 50 €/año (sin cuota de inscripción).</p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#formulario" class="bg-[#f5d033] text-[#090A0D] px-8 py-4 font-bold uppercase hover:bg-white transition">Reservar plaza fundador</a>
+                    <a href="#proyectos" class="border border-technical px-8 py-4 uppercase hover:bg-[#26282E] transition">Ver proyectos</a>
                 </div>
             </div>
-            <div class="border-technical p-2 bg-[#12141A]">
-                <video src={siteConfig.media.heroVideo} poster={siteConfig.media.heroPoster} autoplay muted loop playsinline class="aspect-video w-full max-h-[400px] object-cover border-technical"></video>
+            <div class="border-technical p-2 bg-[#12141A] rounded-2xl overflow-hidden relative min-h-[460px]">
+                <video src={siteConfig.media.heroVideo} poster={siteConfig.media.heroPoster} autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-60"></video>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#090A0D]/95 via-[#090A0D]/80 to-[#090A0D]/45 z-10"></div>
+                <div class="relative z-20 p-8 text-white">
+                    <h2 class="text-2xl font-bold">Bienvenido a MODO 2</h2>
+                    <p class="text-sm">Vuela fuerte. Vuela legal.</p>
+                </div>
             </div>
         </header>
 
@@ -68,8 +101,8 @@ const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
             <div class="border-technical p-8 bg-[#12141A] space-y-6">
                 <h2 class="text-4xl uppercase">Solo 32 Socios Fundadores</h2>
                 <p>Nuestra cuota de 50 €/año (sin matrícula) es la tarifa justa. Pero solo los 32 primeros formarán el núcleo inaugural.</p>
-                <div class="w-full bg-[#26282E] h-4"><div class="bg-[#f5d033] h-full" data-counter-target={ (siteConfig.plazasOcupadas / siteConfig.totalPlazas) * 100 }></div></div>
-                <p class="font-mono text-xs">Plazas ocupadas: <span id="counter-plazas">0</span> de 32</p>
+                <div class="w-full bg-[#26282E] h-4"><div class="bg-[#f5d033] h-full" style={`width: ${porcentajeOcupado}%`}></div></div>
+                <p class="font-mono text-xs">Plazas ocupadas: {siteConfig.plazasOcupadas} de 32</p>
             </div>
             <div class="grid grid-cols-2 gap-4 font-mono text-xs" data-reveal="right">
                 <div class="border-technical p-4">01 // DISTINTIVO #01–#32<br>Acreditación, parche y regalos.</div>
@@ -82,12 +115,19 @@ const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
         <!-- 4. SEDE 00 -->
         <section id="proyectos" class="grid lg:grid-cols-2 gap-8" data-reveal="up">
             <div class="grid grid-cols-2 gap-4">
-                {siteConfig.media.sede00Fotos.map(foto => <img src={foto} class="w-full h-32 object-cover border-technical hover:scale-[1.03] transition" />)}
+                <div class="border-technical p-4"><h3>ZONA FPV</h3><p class="text-xs">PRÓXIMAMENTE</p></div>
+                <div class="border-technical p-4"><h3>ZONA ESTABILIZADOS</h3><p class="text-xs">PRÓXIMAMENTE</p></div>
+                <div class="border-technical p-4"><h3>BOXES</h3><p class="text-xs">PRÓXIMAMENTE</p></div>
+                <div class="border-technical p-4"><h3>NORMATIVA AESA</h3><p class="text-xs">Vuelo seguro.</p></div>
+                {fotos.slice(0, 3).map(foto => <img src={foto} class="w-full h-32 object-cover border-technical hover:scale-[1.03] transition" />)}
             </div>
             <div class="space-y-6">
-                <h2 class="text-4xl uppercase">Proyecto Sede 00 <span class="text-xs text-[#f5d033]">PRÓXIMAMENTE</span></h2>
-                <p>Nuestro campo de vuelo dedicado en Aragón. Zonas diferenciadas, boxes y seguridad AESA. Estrictamente Sede 00.</p>
-                <video src={siteConfig.media.sede00Clips[0]} autoplay muted loop playsinline class="aspect-[9/16] w-full max-w-sm border-technical object-cover"></video>
+                <h2 class="text-4xl uppercase">Proyecto Sede 00</h2>
+                <p>Estamos ultimando nuestra pista de vuelo dedicada en Aragón. Zonas diferenciadas, boxes y seguridad AESA. Estrictamente Sede 00.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <video src={siteConfig.media.sede00Clips[0]} autoplay muted loop playsinline class="aspect-video w-full border-technical object-cover"></video>
+                    <video src={siteConfig.media.sede00Clips[1]} autoplay muted loop playsinline class="aspect-video w-full border-technical object-cover"></video>
+                </div>
             </div>
         </section>
 
@@ -99,26 +139,38 @@ const plazasRestantes = siteConfig.totalPlazas - siteConfig.plazasOcupadas;
                 <input type="email" name="email" placeholder="Correo electrónico" class="bg-[#090A0D] p-3 border-technical" required />
                 <button type="submit" class="bg-[#f5d033] text-[#090A0D] p-4 uppercase font-bold col-span-2 hover:bg-white transition">Enviar solicitud</button>
             </form>
+            <div id="mensajeEstado" class="mt-4 text-sm hidden"></div>
         </section>
+
+        <!-- FOOTER -->
+        <footer class="text-xs text-[#4B5563] font-mono border-t border-technical pt-8 pb-12">
+            <p>{siteConfig.legal.nombre} | NIF {siteConfig.legal.nif} | Reg. Aragón {siteConfig.legal.registro}</p>
+            <p>Domicilio Social: {siteConfig.legal.domicilio}</p>
+            <div class="flex gap-4 mt-4 text-[#D1D5DB]">
+                <a href="#">Aviso Legal</a> <a href="#">Privacidad</a> <a href="#">Cookies</a>
+            </div>
+        </footer>
     </main>
   </div>
-
   <script>
-    // Reveal Animations
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
     });
     document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-
-    // Counter animation
-    const counter = document.getElementById('counter-plazas');
-    const target = {siteConfig.plazasOcupadas};
-    let current = 0;
-    const interval = setInterval(() => {
-        current += Math.ceil(target / 50);
-        if (current >= target) { current = target; clearInterval(interval); }
-        counter.innerText = current;
-    }, 20);
+    document.getElementById('preinscripcionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target));
+        const estado = document.getElementById('mensajeEstado');
+        estado.classList.remove('hidden');
+        estado.innerText = 'Enviando...';
+        const response = await fetch('/api/solicitud', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) { estado.innerText = 'Solicitud enviada. ¡Te contactaremos!'; e.target.reset(); }
+        else { estado.innerText = 'Error al enviar.'; }
+    });
   </script>
 </body>
 </html>

@@ -1,45 +1,69 @@
 [
   {
-    "archivo": "/media/modo-2-1.mp4",
-    "tipo": "video",
-    "categoria": "general",
-    "descripcion": "MODO 2 (clip 1, 55.8s total)"
+    "archivo": "/media/junta-directiva.webp",
+    "tipo": "imagen",
+    "categoria": "equipo",
+    "descripcion": "Foto de la Junta Directiva de ASOCIACION MODO 2 camino a campo de vuelo"
   },
   {
-    "archivo": "/media/modo-2-2.mp4",
+    "archivo": "/media/modo-2-clip-1.mp4",
     "tipo": "video",
-    "categoria": "general",
-    "descripcion": "MODO 2 (clip 2, 55.8s total)"
+    "categoria": "vuelo",
+    "descripcion": "MODO 2 (clip 1 de 4)"
   },
   {
-    "archivo": "/media/sede00-clip-1.mp4",
+    "archivo": "/media/modo-2-clip-2.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "MODO 2 (clip 2 de 4)"
+  },
+  {
+    "archivo": "/media/modo-2-clip-3.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "MODO 2 (clip 3 de 4)"
+  },
+  {
+    "archivo": "/media/modo-2-clip-4.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "MODO 2 (clip 4 de 4)"
+  },
+  {
+    "archivo": "/media/sede-00-clip-1.mp4",
     "tipo": "video",
     "categoria": "sede00",
-    "descripcion": "SEDE 00 (toma 1 de 5, 98.0s total)"
+    "descripcion": "SEDE 00 (clip 1 de 6)"
   },
   {
-    "archivo": "/media/sede00-clip-2.mp4",
+    "archivo": "/media/sede-00-clip-2.mp4",
     "tipo": "video",
     "categoria": "sede00",
-    "descripcion": "SEDE 00 (toma 2 de 5, 98.0s total)"
+    "descripcion": "SEDE 00 (clip 2 de 6)"
   },
   {
-    "archivo": "/media/sede00-clip-3.mp4",
+    "archivo": "/media/sede-00-clip-3.mp4",
     "tipo": "video",
     "categoria": "sede00",
-    "descripcion": "SEDE 00 (toma 3 de 5, 98.0s total)"
+    "descripcion": "SEDE 00 (clip 3 de 6)"
   },
   {
-    "archivo": "/media/sede00-clip-4.mp4",
+    "archivo": "/media/sede-00-clip-4.mp4",
     "tipo": "video",
     "categoria": "sede00",
-    "descripcion": "SEDE 00 (toma 4 de 5, 98.0s total)"
+    "descripcion": "SEDE 00 (clip 4 de 6)"
   },
   {
-    "archivo": "/media/sede00-clip-5.mp4",
+    "archivo": "/media/sede-00-clip-5.mp4",
     "tipo": "video",
     "categoria": "sede00",
-    "descripcion": "SEDE 00 (toma 5 de 5, 98.0s total)"
+    "descripcion": "SEDE 00 (clip 5 de 6)"
+  },
+  {
+    "archivo": "/media/sede-00-clip-6.mp4",
+    "tipo": "video",
+    "categoria": "sede00",
+    "descripcion": "SEDE 00 (clip 6 de 6)"
   },
   {
     "archivo": "/media/bases-o-soportes-de-anclaje.jpeg",
@@ -90,22 +114,34 @@
     "descripcion": "madera con la que se construye la estrcutructura"
   },
   {
-    "archivo": "/media/parapente-1.mp4",
+    "archivo": "/media/parapente-clip-1.mp4",
     "tipo": "video",
-    "categoria": "general",
-    "descripcion": "parapente (clip 1, 33.4s total)"
+    "categoria": "vuelo",
+    "descripcion": "parapente (clip 1 de 4)"
   },
   {
-    "archivo": "/media/parapente-2.mp4",
+    "archivo": "/media/parapente-clip-2.mp4",
     "tipo": "video",
-    "categoria": "general",
-    "descripcion": "parapente (clip 2, 33.4s total)"
+    "categoria": "vuelo",
+    "descripcion": "parapente (clip 2 de 4)"
   },
   {
-    "archivo": "/media/presentaci-n-dron-1.mp4",
+    "archivo": "/media/parapente-clip-3.mp4",
     "tipo": "video",
-    "categoria": "general",
-    "descripcion": "presentación dron (clip 1, 6.3s total)"
+    "categoria": "vuelo",
+    "descripcion": "parapente (clip 3 de 4)"
+  },
+  {
+    "archivo": "/media/parapente-clip-4.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "parapente (clip 4 de 4)"
+  },
+  {
+    "archivo": "/media/presentaci-n-dron-clip-1.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "presentación dron (clip 1 de 1)"
   },
   {
     "archivo": "/media/se-ve-otro-dron-fpv-5-in.jpeg",
@@ -126,15 +162,27 @@
     "descripcion": "se ve un dron fpv 5 in"
   },
   {
-    "archivo": "/media/vuelo-castillo-1.mp4",
+    "archivo": "/media/vuelo-castillo-clip-1.mp4",
     "tipo": "video",
-    "categoria": "general",
-    "descripcion": "vuelo castillo (clip 1, 64.2s total)"
+    "categoria": "vuelo",
+    "descripcion": "vuelo castillo (clip 1 de 4)"
   },
   {
-    "archivo": "/media/vuelo-castillo-2.mp4",
+    "archivo": "/media/vuelo-castillo-clip-2.mp4",
     "tipo": "video",
-    "categoria": "general",
-    "descripcion": "vuelo castillo (clip 2, 64.2s total)"
+    "categoria": "vuelo",
+    "descripcion": "vuelo castillo (clip 2 de 4)"
+  },
+  {
+    "archivo": "/media/vuelo-castillo-clip-3.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "vuelo castillo (clip 3 de 4)"
+  },
+  {
+    "archivo": "/media/vuelo-castillo-clip-4.mp4",
+    "tipo": "video",
+    "categoria": "vuelo",
+    "descripcion": "vuelo castillo (clip 4 de 4)"
   }
 ]
