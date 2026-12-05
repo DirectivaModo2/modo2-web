@@ -1,0 +1,42 @@
+---
+---
+<section id="transparencia" class="max-w-7xl mx-auto py-16 px-4">
+  <h2 class="text-3xl font-bold mb-8">Transparencia</h2>
+  <div class="bg-gray-100 p-8 rounded">
+    <p><strong>ASOCIACIÓN MODO 2</strong></p>
+    <p>NIF G26829788</p>
+    <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026 (Sección Primera)</p>
+    <p>Domicilio Social: Monzalbarba (Zaragoza), Aragón, España</p>
+    <a href="/docs/estatutos-modo2.pdf" class="block mt-4 text-blue-600 font-bold">Descargar Estatutos Oficiales (PDF)</a>
+  </div>
+</section>
+
+<section id="inscripcion" class="max-w-7xl mx-auto py-16 px-4">
+  <h2 class="text-3xl font-bold mb-8">Inscripción</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <div class="p-4 border rounded">01. Reserva tu plaza</div>
+    <div class="p-4 border rounded">02. Formaliza tu alta (50 €/año)</div>
+    <div class="p-4 border rounded">03. ¡A volar!</div>
+  </div>
+
+  <form id="solicitudForm" class="p-8 border rounded" onsubmit="event.preventDefault(); fetch('/api/solicitud', {method: 'POST', body: new FormData(this)}); alert('Solicitud enviada');">
+    <input type="text" name="nombre" placeholder="Nombre y apellidos" required class="w-full mb-4 p-2 border">
+    <input type="email" name="email" placeholder="Correo electrónico" required class="w-full mb-4 p-2 border">
+    <input type="tel" name="telefono" placeholder="Teléfono" required class="w-full mb-4 p-2 border">
+    <input type="text" name="localidad" placeholder="Provincia / Localidad" required class="w-full mb-4 p-2 border">
+
+    <select name="tipo" required class="w-full mb-4 p-2 border">
+      <option value="socio">Quiero reservar mi plaza de Socio Fundador</option>
+      <option value="patrocinador">Quiero ser Patrocinador / Colaborador</option>
+      <option value="duda">Tengo una duda antes de apuntarme</option>
+    </select>
+
+    <textarea name="tipo_dron" placeholder="¿Qué tipo de dron vuelas o cuál es tu empresa?" class="w-full mb-4 p-2 border"></textarea>
+
+    <label class="block mb-4">
+      <input type="checkbox" name="rgpd" required> Acepto el RGPD y las normas básicas
+    </label>
+
+    <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded">Enviar solicitud</button>
+  </form>
+</section>
