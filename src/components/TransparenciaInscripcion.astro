@@ -7,31 +7,34 @@
     <p>NIF G26829788</p>
     <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026 (Sección Primera)</p>
     <p>Domicilio Social: Monzalbarba (Zaragoza), Aragón, España</p>
-    <a href="/docs/estatutos-modo2.pdf" class="inline-block mt-4 bg-[#f5d033] text-black font-bold px-6 py-2 rounded">Descargar Estatutos Oficiales (PDF)</a>
+    <div class="mt-4 flex flex-col sm:flex-row gap-4">
+      <a href="/docs/estatutos-modo2.pdf" class="inline-block bg-[#f5d033] text-black font-bold px-6 py-2 rounded text-center">Descargar Estatutos Oficiales (PDF)</a>
+      <button disabled class="inline-block bg-gray-600 text-white font-bold px-6 py-2 rounded cursor-not-allowed opacity-70 text-center">Descargar Reglamento de Régimen Interno (RRI) — Estamos en ello</button>
+    </div>
   </div>
 </section>
 
 <section id="inscripcion" class="max-w-7xl mx-auto py-16 px-4">
-  <h2 class="text-3xl font-bold mb-8">Inscripción</h2>
+  <h2 class="text-3xl font-bold mb-8">ÚNETE O ESCRÍBENOS</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-    <div class="p-4 border rounded">01. Reserva tu plaza</div>
-    <div class="p-4 border rounded">02. Formaliza tu alta (50 €/año)</div>
-    <div class="p-4 border rounded">03. ¡A volar!</div>
+    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">01. Reserva tu plaza</div>
+    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">02. Formaliza tu alta (50 €/año)</div>
+    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">03. ¡A volar!</div>
   </div>
 
-  <form id="solicitudForm" class="p-8 border rounded" onsubmit="event.preventDefault(); fetch('/api/solicitud', {method: 'POST', body: new FormData(this)}); alert('Solicitud enviada');">
-    <input type="text" name="nombre" placeholder="Nombre y apellidos" required class="w-full mb-4 p-2 bg-[#12141A] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
-    <input type="email" name="email" placeholder="Correo electrónico" required class="w-full mb-4 p-2 bg-[#12141A] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
-    <input type="tel" name="telefono" placeholder="Teléfono" required class="w-full mb-4 p-2 bg-[#12141A] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
-    <input type="text" name="localidad" placeholder="Provincia / Localidad" required class="w-full mb-4 p-2 bg-[#12141A] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
+  <form id="solicitudForm" class="p-8 border border-[#26282E] rounded bg-[#12141A]" onsubmit="event.preventDefault(); fetch('/api/solicitud', {method: 'POST', body: new FormData(this)}); alert('Solicitud enviada');">
+    <input type="text" name="nombre" placeholder="Nombre y apellidos" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
+    <input type="email" name="email" placeholder="Correo electrónico" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
+    <input type="tel" name="telefono" placeholder="Teléfono" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
+    <input type="text" name="localidad" placeholder="Provincia / Localidad" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
 
-    <select name="tipo" required class="w-full mb-4 p-2 bg-[#12141A] border border-[#2D3139] text-white focus:border-[#f5d033]">
-      <option value="socio">Quiero reservar mi plaza de Socio Fundador</option>
-      <option value="patrocinador">Quiero ser Patrocinador / Colaborador</option>
-      <option value="duda">Tengo una duda antes de apuntarme</option>
+    <select name="tipo" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white focus:border-[#f5d033]">
+      <option value="socio">Lo tengo claro, quiero reservar mi plaza de Socio Fundador</option>
+      <option value="patrocinador">Quiero información para Patrocinar / Colaborador</option>
+      <option value="duda">Antes una pregunta</option>
     </select>
 
-    <textarea name="tipo_dron" placeholder="¿Qué tipo de dron vuelas o cuál es tu empresa?" class="w-full mb-4 p-2 bg-[#12141A] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]"></textarea>
+    <textarea name="tipo_dron" placeholder="Cuéntanos un poco de ti, qué vuelas o cuál es tu proyecto/empresa" class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]"></textarea>
 
     <label class="block mb-4 text-gray-400">
       <input type="checkbox" name="rgpd" required class="mr-2"> Acepto el RGPD y las normas básicas
