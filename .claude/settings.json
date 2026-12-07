@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "command": "python .claude/hooks/skillspector-guard.py",
+        "timeout": 120
+      }
+    ]
+  }
+}

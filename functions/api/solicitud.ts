@@ -39,10 +39,10 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        sender: { email: 'contacto@modo2.es', name: 'ASOCIACIÓN MODO 2' },
+        sender: { email: 'contacto@modo2.es', name: 'MODO 2' },
         to: [{ email: email, name: nombre }],
-        subject: 'Confirmación de solicitud - ASOCIACIÓN MODO 2',
-        textContent: `Hola ${nombre},\n\nHemos recibido tu solicitud correctamente. Nos pondremos en contacto contigo a la mayor brevedad.\n\nAtentamente,\nASOCIACIÓN MODO 2\nMonzalbarba, Zaragoza`
+        subject: 'Confirmación de solicitud - MODO 2',
+        textContent: `Hola ${nombre},\n\nHemos recibido tu solicitud correctamente. Nos pondremos en contacto contigo a la mayor brevedad.\n\nAtentamente,\nMODO 2\nZaragoza`
       })
     });
 

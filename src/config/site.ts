@@ -14,9 +14,9 @@ export const siteConfig = {
     galeria: ["/media/galeria-1.jpeg", "/media/galeria-2.jpeg", "/media/galeria-3.jpeg", "/media/galeria-4.jpeg", "/media/galeria-5.jpeg", "/media/galeria-6.jpeg", "/media/galeria-7.jpeg", "/media/galeria-8.jpeg"]
   },
   legal: {
-    nombre: "ASOCIACIÓN MODO 2",
+    nombre: "MODO 2",
     nif: "G26829788",
     registro: "01-Z-7279-2026",
-    domicilio: "Monzalbarba, Zaragoza"
+    domicilio: "Zaragoza, Aragón"
   }
 };
