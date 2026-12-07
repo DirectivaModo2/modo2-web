@@ -3,8 +3,13 @@
     "PreToolUse": [
       {
         "matcher": "Bash",
-        "command": "python .claude/hooks/skillspector-guard.py",
-        "timeout": 120
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/skillspector-guard.py",
+            "timeout": 120
+          }
+        ]
       }
     ]
   }
