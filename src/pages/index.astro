@@ -27,7 +27,6 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
             <a href="#proyectos" class="block hover:text-[#f5d033]">Proyecto Sede 00</a>
             <a href="#cifras" class="block hover:text-[#f5d033]">Cifras y Voces</a>
             <a href="#patrocinadores" class="block hover:text-[#f5d033]">Patrocinadores</a>
-            <a href="#transparencia" class="block hover:text-[#f5d033]">Transparencia</a>
             <a href="#inscripcion" class="block hover:text-[#f5d033]">Únete o escríbenos</a>
         </nav>
     </aside>
@@ -52,12 +51,24 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
         <CifrasPatrocinadoresFaq />
         <TransparenciaInscripcion />
 
-        <footer class="bg-black text-white p-8 text-center text-sm">
-            <p>&copy; 2026 MODO 2. Todos los derechos reservados.</p>
-            <div class="mt-4 space-x-4">
-                <a href="#">Aviso Legal</a>
-                <a href="#">Privacidad RGPD</a>
-                <a href="#">Cookies</a>
+        <footer class="bg-[#0B0C0F] border-t border-[#26282E] text-gray-400 p-8 text-center text-sm">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg text-left text-xs font-mono space-y-2">
+                    <p class="text-[#f5d033] font-bold uppercase tracking-widest mb-1">INFORMACIÓN LEGAL Y TRANSPARENCIA</p>
+                    <p><strong>MODO 2</strong> · NIF: G26829788</p>
+                    <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026 (Sección Primera)</p>
+                    <p>Domicilio Social: Zaragoza, Aragón</p>
+                    <div class="mt-4 pt-4 border-t border-[#26282E] flex flex-col sm:flex-row gap-3">
+                        <a href="/docs/estatutos-modo2 (1).pdf" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#f5d033] text-black font-bold px-4 py-2 rounded text-center uppercase text-xs hover:bg-yellow-400 transition">Descargar Estatutos Oficiales (PDF)</a>
+                        <button disabled class="inline-block bg-gray-800 text-gray-500 font-bold px-4 py-2 rounded cursor-not-allowed opacity-70 text-center uppercase text-xs">Reglamento de Régimen Interno (RRI) — Próximamente</button>
+                    </div>
+                </div>
+                <p>&copy; 2026 MODO 2. Todos los derechos reservados.</p>
+                <div class="space-x-4">
+                    <a href="#" class="hover:text-[#f5d033]">Aviso Legal</a>
+                    <a href="#" class="hover:text-[#f5d033]">Privacidad RGPD</a>
+                    <a href="#" class="hover:text-[#f5d033]">Cookies</a>
+                </div>
             </div>
         </footer>
     </main>
