@@ -1,0 +1,32 @@
+---
+import { siteConfig } from '../config/site.ts';
+---
+<section id="calendario" class="max-w-7xl mx-auto py-16 px-4">
+  <div class="mb-12 border-l-4 border-[#f5d033] pl-6 py-2">
+    <h2 class="text-4xl font-bold">CALENDARIO DE ACTIVIDADES Y USO DE INSTALACIONES</h2>
+    <p class="text-[#f5d033] font-mono font-bold tracking-tight uppercase mt-1">PROGRAMACIÓN OPERATIVA · MÓDULO OSD</p>
+  </div>
+
+  <p class="mb-8 text-lg">El uso del parque está estructurado para garantizar la seguridad, el disfrute técnico de los pilotos y la convivencia ordenada de las diferentes modalidades de vuelo.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {siteConfig.calendario.map((item) => (
+      <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col justify-between space-y-4 hover:border-[#f5d033] transition duration-300">
+        <div>
+          <div class="flex items-center justify-between mb-3 font-mono text-xs">
+            <span class="text-[#f5d033] font-bold tracking-widest">{item.codigo}</span>
+            <span class="px-2 py-0.5 bg-[#0B0C0F] border border-[#26282E] text-gray-300 rounded uppercase">{item.estado}</span>
+          </div>
+          <span class="inline-block px-2 py-1 bg-[#26282E] text-white text-[10px] font-mono rounded uppercase mb-2">{item.categoria}</span>
+          <h3 class="font-bold text-lg text-white mb-2">{item.titulo}</h3>
+          <p class="text-xs font-mono text-gray-400 mb-4">{item.frecuencia}</p>
+          <p class="text-sm text-gray-300">{item.descripcion}</p>
+        </div>
+        <div class="border-t border-[#26282E] pt-4 font-mono text-xs text-gray-400 flex items-center justify-between">
+          <span>ACCESO:</span>
+          <span class="text-[#f5d033] font-bold">{item.acceso}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

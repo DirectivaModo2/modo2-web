@@ -1,29 +1,51 @@
 ---
+import { siteConfig } from '../config/site';
+
+const plazasOcupadas = siteConfig.plazasOcupadas;
+const totalPlazas = siteConfig.totalPlazas;
+const plazasAbiertas = Math.max(0, totalPlazas - plazasOcupadas);
+const porcentajeOcupado = totalPlazas > 0 ? Math.min(100, Math.round((plazasOcupadas / totalPlazas) * 100)) : 0;
 ---
 <section id="filosofia" class="max-w-7xl mx-auto py-16 px-4">
   <h2 class="text-3xl font-bold mb-8">El Rollo MODO 2</h2>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
     <div data-reveal="left">
       <p class="mb-4">MODO 2 nace en Aragón como punto de encuentro para todos los apasionados de los drones. Nuestro corazón es el FPV (5", cinewhoop, micros, freestyle y racing), pero tenemos las puertas abiertas a cualquier tipo de aeronave: ya sean drones estabilizados, ala fija, fotografía o simplemente si te estás iniciando en este mundo.</p>
-      <img src="/media/junta-directiva.webp" alt="Junta Directiva" class="rounded-lg mb-2">
-      <p class="text-sm italic mb-4">"La Junta Directiva de MODO 2 camino a campo de vuelo. Pasión por los drones, rigor con la ley y cero postureo."</p>
-      <a href="#transparencia" class="text-blue-600 font-semibold">Ver Estatutos y Transparencia →</a>
+      <div class="aspect-video overflow-hidden rounded-lg border border-[#26282E] mb-2">
+        <img src={siteConfig.media.juntaDirectiva} alt="Junta Directiva MODO 2" class="w-full h-full object-cover object-center">
+      </div>
+      <p class="text-sm italic mb-4 text-gray-400">"La Junta Directiva de MODO 2 camino a campo de vuelo. Pasión por los drones, rigor con la ley y cero postureo."</p>
+      <a href="#footer-legal" class="text-[#f5d033] font-semibold hover:underline">Ver Estatutos y Transparencia →</a>
     </div>
-    <div data-reveal="right" class="grid grid-cols-2 gap-4">
-      <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
-        <h3 class="text-[#f5d033] font-bold">100% LEGALES</h3>
+    <div data-reveal="right" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+        <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-3">
+          <img src={siteConfig.media.filosofia.legales} alt="100% Legales MODO 2" class="w-full h-full object-cover object-center">
+        </div>
+        <h3 class="text-[#f5d033] font-bold mb-1">100% LEGALES</h3>
         <p class="text-sm">Conforme a normativa EASA/AESA y con seguro asociativo.</p>
       </div>
-      <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
-        <h3 class="text-[#f5d033] font-bold">ADN FPV</h3>
+      <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+        <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-3">
+          <img src={siteConfig.media.filosofia.adnFpv} alt="ADN FPV MODO 2" class="w-full h-full object-cover object-center">
+        </div>
+        <h3 class="text-[#f5d033] font-bold mb-1">ADN FPV</h3>
         <p class="text-sm">Nacemos en el FPV, pero todos los drones son bienvenidos.</p>
       </div>
-      <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
-        <h3 class="text-[#f5d033] font-bold">COMUNIDAD</h3>
+      <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+        <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-3">
+          <img src={siteConfig.media.filosofia.comunidad} alt="Comunidad MODO 2" class="w-full h-full object-cover object-center">
+        </div>
+        <h3 class="text-[#f5d033] font-bold mb-1">COMUNIDAD</h3>
         <p class="text-sm">Talleres, actividades, formaciones y lo que se nos ocurra o nos propongas.</p>
       </div>
-      <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
-        <h3 class="text-[#f5d033] font-bold">CRECIMIENTO COMPARTIDO</h3>
+      <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+        <div class="aspect-video overflow-hidden rounded border border-[#26282E] bg-[#0B0C0F] mb-3 flex flex-col items-center justify-center p-4 text-center">
+          <span class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-1">OSD // TELEMETRÍA SOCIAL</span>
+          <span class="font-mono text-sm font-bold text-[#f5d033] uppercase">VOZ ACTIVA · DÍA 01</span>
+          <span class="font-mono text-[10px] text-gray-400 uppercase mt-1">ARAGÓN · SIN ÁNIMO DE LUCRO</span>
+        </div>
+        <h3 class="text-[#f5d033] font-bold mb-1">CRECIMIENTO COMPARTIDO</h3>
         <p class="text-sm">Tu voz cuenta desde el día 1 para dar forma a la asociación y progresar en la dirección adecuada.</p>
       </div>
     </div>
@@ -39,13 +61,46 @@
   <p class="mb-2 text-lg">Se abrirá muy pronto en las próximas semanas cuando activemos las cuotas para <strong>2027</strong>. Mientras tanto, quien quiera puede dejar su pre-reserva o consulta en el formulario al final de la web.</p>
   <p class="text-gray-400 italic text-sm mb-6">Esta sección aún no está activada.</p>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-    <div class="bg-[#12141A] p-6 rounded-lg border border-[#26282E]">
-        <h3 class="text-xl font-bold mb-4 uppercase">Estado de la convocatoria</h3>
-        <div class="w-full bg-[#26282E] rounded-full h-4 mb-4 overflow-hidden">
-            <div class="bg-[#f5d033] h-4 rounded-full" style="width: 0%"></div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 items-start">
+    <div class="space-y-4">
+      <div class="bg-[#12141A] p-6 rounded-lg border border-[#26282E]">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xl font-bold uppercase">Estado de la convocatoria</h3>
+          <span class="font-mono text-xs px-2 py-1 bg-[#0B0C0F] border border-[#26282E] text-[#f5d033] rounded uppercase">
+            CONVOCATORIA 2027
+          </span>
         </div>
-        <p class="font-mono text-sm uppercase">32 plazas fundadoras totales: <span class="text-[#f5d033]">0</span> adjudicadas + <span class="text-white">32</span> abiertas</p>
+        <p class="font-mono text-sm uppercase text-gray-300">
+          {totalPlazas} plazas fundadoras totales: <span class="text-[#f5d033] font-bold">{plazasOcupadas}</span> adjudicadas + <span class="text-white font-bold">{plazasAbiertas}</span> abiertas
+        </p>
+      </div>
+
+      <!-- Indicador visual HUD / Telemetría conectado a src/config/site.ts -->
+      <div class="bg-[#12141A] p-6 rounded-lg border border-[#26282E]">
+        <div class="flex items-center justify-between font-mono text-xs uppercase mb-2">
+          <span class="text-gray-400 tracking-wider">TELEMETRÍA // PROGRESO FUNDADOR</span>
+          <span class="text-[#f5d033] font-bold">{porcentajeOcupado}% ({plazasOcupadas} de {totalPlazas} plazas fundadoras)</span>
+        </div>
+        <div
+          class="w-full bg-[#26282E] rounded-full h-4 overflow-hidden border border-[#2D3139]"
+          role="progressbar"
+          aria-valuenow={plazasOcupadas}
+          aria-valuemin={0}
+          aria-valuemax={totalPlazas}
+          aria-label="Progreso de plazas fundadoras"
+        >
+          <div
+            class="bg-[#f5d033] h-full rounded-full transition-all duration-500"
+            style={`width: ${porcentajeOcupado}%`}
+          ></div>
+        </div>
+        <div class="flex justify-between font-mono text-[11px] text-gray-500 uppercase mt-2">
+          <span>00 · INICIO</span>
+          <span>OCUPADAS: {plazasOcupadas}</span>
+          <span>DISPONIBLES: {plazasAbiertas}</span>
+          <span>META · {totalPlazas}</span>
+        </div>
+      </div>
     </div>
 
     <div class="space-y-4">
@@ -69,41 +124,64 @@
     <p class="mb-8 text-lg">Es importante distinguir entre el <strong>"Parque para drones"</strong> (la instalación municipal en Aragón, próxima apertura) y la <strong>"SEDE 00"</strong> (cuando <strong>MODO 2</strong> está presencialmente gestionando y dinamizando el parque).</p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A]">
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
+              <img src={siteConfig.media.zonasParque.pilotos} alt="Zona Pilotos / Boxes HOME" class="w-full h-full object-cover object-center">
+            </div>
             <h3 class="font-bold text-[#f5d033] mb-2">1. Zona Pilotos / Boxes ("HOME")</h3>
             <p class="text-sm">Cenador adaptado y vallado perimetralmente con mesa de picnic y bancos (capacidad para 8 personas o 4 con todo su equipo encima), más un área contigua con grava para ampliar espacio en actividades y descanso.</p>
         </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A]">
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
+              <img src={siteConfig.media.zonasParque.despegue} alt="Zona Despegue / Aterrizaje STOP" class="w-full h-full object-cover object-center">
+            </div>
             <h3 class="font-bold text-[#f5d033] mb-2">2. Zona Despegue / Aterrizaje ("STOP")</h3>
             <p class="text-sm">Área designada equipada con la estructura de gran formato <strong>"STOP"</strong> con red de detención segura de drones y un cubo de contención de incendios.</p>
         </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A]">
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
+              <img src={siteConfig.media.zonasParque.vuelo} alt="Zona de Vuelo MODO 2" class="w-full h-full object-cover object-center">
+            </div>
             <h3 class="font-bold text-[#f5d033] mb-2">3. Zona de Vuelo ("La salsa del parque")</h3>
             <p class="text-sm">Área delimitada entre la línea de seguridad y el perímetro del terreno con <strong>8 estructuras de gran formato</strong> de diferentes formas y tamaños.</p>
         </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A]">
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
+              <img src={siteConfig.media.zonasParque.seguridad} alt="Zona de Seguridad / Contención" class="w-full h-full object-cover object-center">
+            </div>
             <h3 class="font-bold text-[#f5d033] mb-2">4. Zona de Seguridad / Contención</h3>
             <p class="text-sm">Franja separada por una línea de grava para evitar el sobrevuelo a baja altura de drones superiores a C0 (>250 g).</p>
         </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A]">
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
+              <img src={siteConfig.media.zonasParque.espectadores} alt="Zona Espectadores" class="w-full h-full object-cover object-center">
+            </div>
             <h3 class="font-bold text-[#f5d033] mb-2">5. Zona Espectadores</h3>
             <p class="text-sm">Protegida por una <strong>talanquera perimetral de madera</strong> separada <strong>3 metros de los caminos</strong> para que los espectadores estén cómodos y seguros frente al paso de vehículos y sin intrusiones en pista.</p>
         </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A]">
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
+              <img src={siteConfig.media.zonasParque.parking} alt="Parking Asfaltado" class="w-full h-full object-cover object-center">
+            </div>
             <h3 class="font-bold text-[#f5d033] mb-2">6. Parking Asfaltado</h3>
             <p class="text-sm">Amplia zona asfaltada junto al recinto (<em>prohibido aparcar en la zona de espectadores; MODO 2 no se hace responsable de daños en vehículos mal estacionados</em>).</p>
         </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] lg:col-span-3">
-            <h3 class="font-bold text-[#f5d033] mb-2">7. Restaurante, Baños y Política Cero Residuos / LiPos</h3>
-            <p class="text-sm mb-2">A escasos metros del parking hay <strong>restaurante/cafetería con baños</strong> (Martes a viernes: 9:00–14:00 · Sábados y domingos: 9:00–17:00 · Almuerzos: 9:00–11:30 · Comedor: 13:00–cierre · <strong>Lunes cerrado por descanso semanal</strong> — <em>"ya sabes qué día no toca venir a volar..."</em>).</p>
-            <p class="text-sm">Contenedores junto al restaurante para basura común; <strong>terminantemente prohibido tirar baterías LiPo en contenedores o en el campo</strong> (cada piloto se las lleva a casa para descargarlas en agua con sal 24-48h hasta 0V y llevarlas a un Punto Limpio; en 2027 gestionaremos un punto de recogida específico).</p>
+        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] lg:col-span-3 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+            <div class="aspect-video overflow-hidden rounded border border-[#26282E]">
+              <img src={siteConfig.media.zonasParque.santuario} alt="Santuario: Restaurante, Baños y Política Cero Residuos" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="lg:col-span-2">
+              <h3 class="font-bold text-[#f5d033] mb-2">7. Restaurante, Baños y Política Cero Residuos / LiPos</h3>
+              <p class="text-sm mb-2">A escasos metros del parking hay <strong>restaurante/cafetería con baños</strong> (Martes a viernes: 9:00–14:00 · Sábados y domingos: 9:00–17:00 · Almuerzos: 9:00–11:30 · Comedor: 13:00–cierre · <strong>Lunes cerrado por descanso semanal</strong> — <em>"ya sabes qué día no toca venir a volar..."</em>).</p>
+              <p class="text-sm">Contenedores junto al restaurante para basura común; <strong>terminantemente prohibido tirar baterías LiPo en contenedores o en el campo</strong> (cada piloto se las lleva a casa para descargarlas en agua con sal 24-48h hasta 0V y llevarlas a un Punto Limpio; en 2027 gestionaremos un punto de recogida específico).</p>
+            </div>
         </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-      <video src="/media/sede00-clip-1.mp4" controls class="w-full border border-[#26282E] rounded"></video>
-      <video src="/media/sede00-clip-2.mp4" controls class="w-full border border-[#26282E] rounded"></video>
-      <video src="/media/sede00-clip-3.mp4" controls class="w-full border border-[#26282E] rounded"></video>
+      <video src="/media/sede00-clip-1.mp4" controls class="w-full aspect-video object-cover border border-[#26282E] rounded"></video>
+      <video src="/media/sede00-clip-2.mp4" controls class="w-full aspect-video object-cover border border-[#26282E] rounded"></video>
+      <video src="/media/sede00-clip-3.mp4" controls class="w-full aspect-video object-cover border border-[#26282E] rounded"></video>
     </div>
 
     <div class="bg-[#12141A] border border-[#26282E] p-8 rounded-lg space-y-6">
@@ -114,18 +192,31 @@
         </div>
         <div class="border-t border-[#26282E] pt-6">
             <h4 class="font-bold uppercase text-[#f5d033] mb-2">Gobernanza</h4>
-            <p class="text-sm"><strong>No es obligatorio hacerse socio de MODO 2 para venir a volar</strong> (pueden solicitar acceso tanto pilotos particulares como entidades y colectivos), pero sí es obligatoria la aprobación previa de MODO 2 y <strong>cumplir con el Reglamento de Régimen Interno (RRI)</strong> (tarifas en estudio).</p>
+            <p class="text-sm"><strong>No es obligatorio hacerse socio de MODO 2 para venir a volar</strong> (pueden solicitar acceso tanto pilotos particulares como entidades y colectivos), pero sí es obligatoria la aprobación previa de MODO 2 y <strong>cumplir con el <a href="#footer-legal" class="text-[#f5d033] underline hover:text-yellow-300 transition">Reglamento de Régimen Interno (RRI)</a></strong> (tarifas en estudio).</p>
         </div>
         <div class="border-t border-[#26282E] pt-6">
             <p class="text-xs font-mono text-red-500 font-bold uppercase mb-2">Aviso de Seguridad (Radio 500 m)</p>
-            <p class="text-xs text-gray-400">QUEDA TERMINANTEMENTE PROHIBIDO despegar cualquier aeronave a menos de 500 m de radio alrededor del parque sin el consentimiento expreso, registrado y verificado del Director de Pista presente. MODO 2 no cubrirá ni respaldará a nadie ante Guardia Civil, Policía u organismos públicos frente a sanciones que pueden constituir infracción, con multas de... <em>ya sabéis que las multas son con demasiados ceros.</em></p>
+            <p class="text-xs text-gray-400">QUEDA TERMINANTEMENTE PROHIBIDO despegar o volar cualquier aeronave a menos de 500 m de radio alrededor del parque sin el consentimiento expreso, registrado y verificado del Director de Pista presente. MODO 2 no cubrirá ni respaldará a nadie ante Guardia Civil, Policía u organismos públicos frente a sanciones que pueden constituir infracción, con multas de... <em>ya sabéis que las multas son con demasiados ceros.</em></p>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
-      <img src="/media/imagen-estructura-sede-00-4.jpeg" alt="Estructura" class="grayscale hover:grayscale-0 transition duration-500 rounded border border-[#26282E]">
-      <img src="/media/bases-o-soportes-de-anclaje.jpeg" alt="Bases" class="grayscale hover:grayscale-0 transition duration-500 rounded border border-[#26282E]">
-      <img src="/media/se-ve-un-betafpv-pavo-pico.jpg" alt="Dron" class="grayscale hover:grayscale-0 transition duration-500 rounded border border-[#26282E]">
+    <div class="mt-12">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold uppercase">Galería del Parque y Comunidad</h3>
+        <span class="font-mono text-xs text-gray-500 uppercase">MEDIA // ARCHIVO VISUAL</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {siteConfig.media.galeria.map((item) => (
+          <div class="aspect-video overflow-hidden rounded border border-[#26282E] bg-[#12141A]">
+            <img
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+              class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition duration-500"
+            />
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>

@@ -13,7 +13,9 @@
   - `src/components/`:
     - `FilosofiaSede00.astro`: Manifesto, Founder status, Sede 00 / Parque 7 zones breakdown.
     - `CifrasPatrocinadoresFaq.astro`: Impact numbers, sponsors benefits, social media widgets, FAQ accordions.
-    - `TransparenciaInscripcion.astro`: Legal data (NIF G26829788, Registry 01-Z-7279-2026), statutes download, unified lead form.
+    - `Airframe.astro`: AIRFRAME national alliance module and allied association placeholder cards.
+    - `CalendarioActividades.astro`: Operational calendar module for park use and activities.
+    - `TransparenciaInscripcion.astro`: Unified lead form.
   - `src/config/site.ts`: Centralized configuration for slots, contacts, social links, and media assets.
   - `functions/api/solicitud.ts`: Cloudflare Pages Function handling lead form submissions (`POST`), syncing contacts with **Brevo CRM (v3)** and sending transactional emails to Directiva and user.
   - `public/docs/` & `public/media/`: Official PDF statutes, H.264 video clips, and high-contrast imagery.
