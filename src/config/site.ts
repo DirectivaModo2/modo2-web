@@ -28,6 +28,7 @@ export const siteConfig = {
       eventos: "/media/patrocinio-eventos.jpg"
     },
     airframe: "/media/airframe.jpeg",
+    airframeLogo: "/media/airframe-logo.jpeg",
     sede00Clips: [
       "/media/sede00-clip-1.mp4",
       "/media/sede00-clip-2.mp4",
