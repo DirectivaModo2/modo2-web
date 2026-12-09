@@ -13,22 +13,27 @@ import '@fontsource/jetbrains-mono/400.css';
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MODO 2 — Comunidad de Drones y FPV en Zaragoza, Aragón | Vuelo legal UAS, circuito FPV, formación y normativa AESA / ENAIRE</title>
   <meta name="description" content="MODO 2 es una comunidad de pilotos de drones y FPV en Zaragoza, Aragón: parque para drones, circuito FPV, vuelo legal UAS, formación y normativa AESA / ENAIRE." />
   <meta name="keywords" content="MODO 2, MODO2, Modo 2, modo2, modo 2, drones Zaragoza, FPV Zaragoza, club drones Aragón, volar drones legal Zaragoza, parque drones Zaragoza, circuito FPV, normativa UAS AESA" />
   <link rel="canonical" href="https://modo2.es/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://modo2.es/" />
-  <meta property="og:image" content="https://modo2.es/logo-m2.png" />
+  <meta property="og:image" content="https://modo2.es/media/zona-vuelo.jpeg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1599" />
+  <meta property="og:image:height" content="899" />
+  <meta property="og:image:alt" content="Estructura de vuelo FPV de gran formato en el parque para drones de MODO 2, Zaragoza" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="MODO 2" />
-  <meta property="og:title" content="MODO 2 — Comunidad de Drones y FPV en Zaragoza, Aragón" />
-  <meta property="og:description" content="Comunidad de pilotos de drones y FPV en Zaragoza, Aragón: parque para drones, circuito FPV, vuelo legal UAS, formación y normativa AESA / ENAIRE." />
+  <meta property="og:title" content="Parque de drones y FPV en Zaragoza · 32 plazas de Socio Fundador | MODO 2" />
+  <meta property="og:description" content="Parque municipal para drones y FPV, a 45 min en coche del centro de Zaragoza. Pre-reserva gratis y sin compromiso. Socio Fundador: 50 €/año." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://modo2.es/logo-m2.png" />
-  <meta name="twitter:title" content="MODO 2 — Comunidad de Drones y FPV en Zaragoza, Aragón" />
-  <meta name="twitter:description" content="Comunidad de pilotos de drones y FPV en Zaragoza, Aragón: parque para drones, circuito FPV, vuelo legal UAS, formación y normativa AESA / ENAIRE." />
+  <meta name="twitter:image" content="https://modo2.es/media/zona-vuelo.jpeg" />
+  <meta name="twitter:image:alt" content="Estructura de vuelo FPV de gran formato en el parque para drones de MODO 2, Zaragoza" />
+  <meta name="twitter:title" content="Parque de drones y FPV en Zaragoza · 32 plazas de Socio Fundador | MODO 2" />
+  <meta name="twitter:description" content="Parque municipal para drones y FPV, a 45 min en coche del centro de Zaragoza. Pre-reserva gratis y sin compromiso. Socio Fundador: 50 €/año." />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -63,23 +68,27 @@ import '@fontsource/jetbrains-mono/400.css';
             <a href="#faq" class="block hover:text-[#f5d033]">Preguntas Frecuentes</a>
             <a href="#airframe" class="block hover:text-[#f5d033]">Airframe</a>
             <a href="#calendario" class="block hover:text-[#f5d033]">Calendario</a>
-            <a href="#inscripcion" class="block hover:text-[#f5d033]">Únete o escríbenos</a>
+            <a href="#inscripcion" class="block hover:text-[#f5d033]">Pre-reserva o escríbenos</a>
         </nav>
     </aside>
 
     <main class="flex-1 lg:ml-64">
-        <header id="inicio" class="h-screen flex items-center justify-center bg-gray-900 text-white p-6 relative overflow-hidden">
+        <header id="inicio" class="min-h-screen min-h-[100svh] flex items-center justify-center bg-gray-900 text-white p-6 relative overflow-hidden">
             <div class="absolute inset-0">
-                <video id="heroVideo" autoplay muted playsinline class="w-full h-full object-cover">
+                <video id="heroVideo" autoplay muted playsinline poster="/media/hero-poster.jpg" class="w-full h-full object-cover">
                     <source src="/media/sede00-clip-4.mp4" type="video/mp4">
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-r from-[#090A0D]/90 via-[#090A0D]/75 to-[#090A0D]/40"></div>
             </div>
-            <div class="text-center relative z-10">
-                <h1 class="text-6xl font-bold mb-6 animate-pulse">Vuela en comunidad. Vuela legal.</h1>
-                <div class="flex gap-4 justify-center">
-                    <a href="#inscripcion" class="bg-[#f5d033] text-[#090A0D] px-8 py-4 font-bold uppercase">Únete o escríbenos</a>
+            <div class="text-center relative z-10 max-w-3xl">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">Vuela en comunidad. Vuela legal.</h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-2">Parque municipal para drones y FPV, a 45 minutos en coche del centro de Zaragoza.</p>
+                <p class="text-lg md:text-xl text-gray-200 mb-6"><strong class="text-[#f5d033]">32 plazas de Socio Fundador</strong> · 50 €/año · sin cuota de inscripción.</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="#inscripcion" class="bg-[#f5d033] text-[#090A0D] px-8 py-4 font-bold uppercase">Pre-reserva gratis</a>
+                    <a href="#el-parque" class="border border-white/60 text-white px-8 py-4 font-bold uppercase hover:bg-white/10 transition">Ver el parque</a>
                 </div>
+                <p class="text-sm text-gray-300 mt-4">Pre-reserva gratuita y sin compromiso: no se paga nada hoy y no bloquea plaza. Las plazas (#04 al #35) se asignan por orden de pago cuando se confirme la apertura con el Ayuntamiento.</p>
             </div>
         </header>
 

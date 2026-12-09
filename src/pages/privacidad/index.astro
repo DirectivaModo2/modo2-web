@@ -3,7 +3,7 @@ import SubpageLayout from '../../layouts/SubpageLayout.astro';
 ---
 <SubpageLayout
   title="Política de Privacidad — MODO 2 | RGPD y LOPDGDD"
-  description="Política de Privacidad de modo2.es: responsable del tratamiento (MODO 2), finalidades, base jurídica, destinatarios (Cloudflare y Brevo), plazos y derechos RGPD / LOPDGDD."
+  description="Política de Privacidad de modo2.es: responsable del tratamiento (MODO 2), finalidades, base jurídica, destinatarios (Cloudflare, Brevo y Google), plazos y derechos RGPD / LOPDGDD."
   path="/privacidad/"
 >
 <section data-nosnippet class="max-w-4xl mx-auto py-16 px-4">
@@ -26,12 +26,13 @@ import SubpageLayout from '../../layouts/SubpageLayout.astro';
 
     <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg">
       <h2 class="text-2xl font-bold text-white mb-3">2. Datos que tratamos</h2>
-      <p class="mb-4">A través del formulario «Únete o escríbenos» recogemos los datos que tú nos facilitas:</p>
+      <p class="mb-4">A través del formulario «Pre-reserva o escríbenos» recogemos los datos que tú nos facilitas:</p>
       <ul class="list-disc pl-6 space-y-1">
-        <li>Nombre, correo electrónico y teléfono.</li>
-        <li>Provincia o localidad.</li>
-        <li>Tipo de solicitud (reservar plaza de socio fundador, información para patrocinar o colaborar, o consulta).</li>
-        <li>El texto libre que quieras añadir sobre ti, tu equipo o tu proyecto.</li>
+        <li><strong class="text-white">Obligatorios:</strong> nombre y correo electrónico.</li>
+        <li><strong class="text-white">Opcionales:</strong> teléfono y provincia o localidad.</li>
+        <li>Tipo de solicitud: pre-reserva como Socio Fundador, interés en venir como visitante puntual, información para patrocinar o colaborar, o consulta.</li>
+        <li>El texto libre que quieras añadir sobre ti, tu equipo o tu proyecto (opcional).</li>
+        <li><strong class="text-white">Origen del enlace:</strong> si llegas a la web desde un enlace que incluye los parámetros técnicos <span class="font-mono text-sm">utm_source</span> y <span class="font-mono text-sm">utm_medium</span> (por ejemplo, desde Instagram, TikTok o un grupo de mensajería), esos valores se leen de la dirección de la página y se envían junto con el formulario. Si no los hay, se registra «directo». No se guardan en tu dispositivo ni funcionan como cookie.</li>
       </ul>
       <p class="mt-4">Al visitar la web, el proveedor de alojamiento puede tratar datos técnicos de conexión (como la dirección IP) necesarios para entregar el sitio y garantizar su seguridad.</p>
     </div>
@@ -40,9 +41,10 @@ import SubpageLayout from '../../layouts/SubpageLayout.astro';
       <h2 class="text-2xl font-bold text-white mb-3">3. Finalidades</h2>
       <ul class="list-disc pl-6 space-y-1">
         <li>Atender tu solicitud o consulta y contestarte.</li>
-        <li>Gestionar tu solicitud de alta o reserva de plaza como socio fundador, o tu interés en patrocinar o colaborar.</li>
+        <li>Registrar tu <strong class="text-white">pre-reserva o muestra de interés</strong> (como socio o como visitante puntual), o tu interés en patrocinar o colaborar. La pre-reserva es gratuita y sin compromiso: no supone ningún pago, no te obliga a asociarte ni a comprar entrada, y no reserva ni bloquea plaza. Sirve únicamente para conocer el interés real y estimar cuánta gente quiere venir.</li>
         <li>Enviarte un correo de confirmación de tu solicitud y comunicarnos contigo sobre ella.</li>
         <li>Mantener un registro interno de contactos de la asociación.</li>
+        <li>Medir, de forma agregada, qué canales de difusión en redes sociales traen más interés, a partir del origen del enlace (<span class="font-mono text-sm">utm_source</span> / <span class="font-mono text-sm">utm_medium</span>). No lo usamos para elaborar perfiles.</li>
       </ul>
       <p class="mt-4">No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos. Si en el futuro quisiéramos usarlos para otra finalidad, como el envío de comunicaciones distintas a tu solicitud, te lo informaríamos y pediríamos tu consentimiento específico.</p>
     </div>
@@ -50,8 +52,8 @@ import SubpageLayout from '../../layouts/SubpageLayout.astro';
     <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg">
       <h2 class="text-2xl font-bold text-white mb-3">4. Base jurídica</h2>
       <ul class="list-disc pl-6 space-y-1">
-        <li><strong class="text-white">Tu consentimiento</strong> (art. 6.1.a RGPD), que prestas al marcar la casilla del formulario y enviarlo, para atender tu consulta o interés.</li>
-        <li><strong class="text-white">Medidas precontractuales a petición tuya</strong> (art. 6.1.b RGPD), cuando solicitas asociarte o reservar plaza.</li>
+        <li><strong class="text-white">Tu consentimiento</strong> (art. 6.1.a RGPD), que prestas al marcar la casilla del formulario y enviarlo, para atender tu consulta o interés, registrar tu pre-reserva y medir de forma agregada el origen del enlace.</li>
+        <li><strong class="text-white">Medidas precontractuales a petición tuya</strong> (art. 6.1.b RGPD), cuando solicitas información para asociarte o para acceder al parque como visitante.</li>
       </ul>
       <p class="mt-4">Puedes retirar tu consentimiento en cualquier momento, sin que ello afecte a la licitud del tratamiento previo.</p>
     </div>
@@ -67,9 +69,10 @@ import SubpageLayout from '../../layouts/SubpageLayout.astro';
       <ul class="list-disc pl-6 space-y-2">
         <li><strong class="text-white">Cloudflare, Inc.</strong> (EE. UU.): alojamiento del sitio web y ejecución de la función que recibe el formulario.</li>
         <li><strong class="text-white">Brevo</strong> (anteriormente Sendinblue, con sede en Francia, UE): gestión de contactos (CRM) y envío de los correos transaccionales de confirmación y aviso a la Directiva de MODO 2.</li>
+        <li><strong class="text-white">Google LLC</strong> (EE. UU.): almacenamiento en Google Drive (hoja de cálculo de Google Sheets) de una copia de seguridad de las solicitudes recibidas, de acceso restringido a la Directiva de MODO 2.</li>
         <li>Los miembros de la Directiva de MODO 2 que reciben y gestionan tu solicitud.</li>
       </ul>
-      <p class="mt-4"><strong class="text-white">Transferencias internacionales:</strong> cuando un proveedor trate datos fuera del Espacio Económico Europeo, como Cloudflare en EE. UU., lo hará con las garantías previstas en el RGPD, como las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE–EE. UU., cuando el proveedor esté adherido.</p>
+      <p class="mt-4"><strong class="text-white">Transferencias internacionales:</strong> cuando un proveedor trate datos fuera del Espacio Económico Europeo, como Cloudflare o Google en EE. UU., lo hará con las garantías previstas en el RGPD, como las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE–EE. UU., cuando el proveedor esté adherido.</p>
       <p class="mt-4">Si aceptas los recursos de terceros o pulsas un vídeo, YouTube (Google) puede tratar datos según se explica en la <a href="/cookies/" class="text-[#f5d033] hover:underline">Política de Cookies</a>.</p>
     </div>
 

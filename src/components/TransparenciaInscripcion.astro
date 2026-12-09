@@ -1,33 +1,129 @@
 ---
+import { siteConfig } from '../config/site';
+const { emailContacto } = siteConfig;
+const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]";
 ---
 <section id="inscripcion" class="max-w-7xl mx-auto py-16 px-4">
   <div class="border-l-4 border-[#f5d033] pl-6 py-2 mb-8">
-    <h2 class="text-3xl font-bold">ÚNETE O ESCRÍBENOS</h2>
+    <h2 class="text-3xl font-bold">PRE-RESERVA O ESCRÍBENOS</h2>
+    <p class="text-gray-300 mt-2">Gratis y sin compromiso: dejar tus datos no te obliga a hacerte socio ni a comprar ninguna entrada.</p>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">01. Reserva tu plaza</div>
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">02. Formaliza tu alta (50 €/año)</div>
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">03. ¡A volar!</div>
+    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
+      <p class="font-bold">01. Pre-reserva gratuita y sin compromiso</p>
+      <p class="text-sm text-gray-400 mt-1">Solo sirve para recoger interés real y estimar cuánta gente quiere venir. No bloquea plaza ni supone ningún pago.</p>
+    </div>
+    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
+      <p class="font-bold">02. Formaliza tu alta (50 €/año)</p>
+      <p class="text-sm text-gray-400 mt-1">Cuando se abra el plazo oficial de inscripción y pago. Las 32 plazas de Socio Fundador (#04 al #35) se asignan por orden de pago efectivo.</p>
+    </div>
+    <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
+      <p class="font-bold">03. ¡A volar!</p>
+      <p class="text-sm text-gray-400 mt-1">Apertura del parque: próximamente, fecha en confirmación con el Ayuntamiento.</p>
+    </div>
   </div>
 
-  <form id="solicitudForm" class="p-8 border border-[#26282E] rounded bg-[#12141A]" onsubmit="event.preventDefault(); fetch('/api/solicitud', {method: 'POST', body: new FormData(this)}); alert('Solicitud enviada');">
-    <input type="text" name="nombre" placeholder="Nombre y apellidos" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
-    <input type="email" name="email" placeholder="Correo electrónico" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
-    <input type="tel" name="telefono" placeholder="Teléfono" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
-    <input type="text" name="localidad" placeholder="Provincia / Localidad" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]">
+  <form id="solicitudForm" class="relative p-8 border border-[#26282E] rounded bg-[#12141A]">
+    <label class="sr-only" for="sol-nombre">Nombre y apellidos</label>
+    <input id="sol-nombre" type="text" name="nombre" autocomplete="name" maxlength="100" placeholder="Nombre y apellidos" required class={campo}>
 
-    <select name="tipo" required class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white focus:border-[#f5d033]">
-      <option value="socio">Lo tengo claro, quiero reservar mi plaza de Socio Fundador</option>
+    <label class="sr-only" for="sol-email">Correo electrónico</label>
+    <input id="sol-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="Correo electrónico" required class={campo}>
+
+    <label class="sr-only" for="sol-telefono">Teléfono (opcional)</label>
+    <input id="sol-telefono" type="tel" name="telefono" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Teléfono (opcional)" class={campo}>
+
+    <label class="sr-only" for="sol-provincia">Provincia / Localidad (opcional)</label>
+    <input id="sol-provincia" type="text" name="provincia" autocomplete="address-level1" maxlength="100" placeholder="Provincia / Localidad (opcional)" class={campo}>
+
+    <label class="sr-only" for="sol-tipo">Tipo de solicitud</label>
+    <select id="sol-tipo" name="tipo" required class={campo}>
+      <option value="socio">Me interesa ser Socio Fundador (pre-reserva sin compromiso)</option>
+      <option value="visitante">Me interesa venir a volar como visitante (pase de día)</option>
       <option value="patrocinador">Quiero información para Patrocinar/Colaborar</option>
       <option value="duda">Antes una pregunta</option>
     </select>
 
-    <textarea name="tipo_dron" placeholder="Cuéntanos un poco de ti, qué vuelas o cuál es tu proyecto/empresa" class="w-full mb-4 p-2 bg-[#0B0C0F] border border-[#2D3139] text-white placeholder-gray-400 focus:border-[#f5d033]"></textarea>
+    <label class="sr-only" for="sol-info">Cuéntanos un poco de ti</label>
+    <textarea id="sol-info" name="info" rows="3" maxlength="1000" placeholder="Cuéntanos un poco de ti, qué vuelas o cuál es tu proyecto/empresa (opcional)" class={campo}></textarea>
+
+    <!-- Honeypot anti-bots: las personas no lo ven ni lo rellenan -->
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label for="sol-web">No rellenar</label>
+      <input id="sol-web" type="text" name="web" tabindex="-1" autocomplete="off">
+    </div>
 
     <label class="block mb-4 text-gray-400">
       <input type="checkbox" name="rgpd" required class="mr-2"> Acepto las normas básicas y he leído la <a href="/privacidad/" target="_blank" rel="noopener" class="text-[#f5d033] hover:underline">Política de Privacidad</a> (RGPD)
     </label>
 
-    <button type="submit" class="bg-[#f5d033] text-black font-bold px-6 py-3 rounded">Enviar solicitud</button>
+    <button type="submit" id="solicitudBtn" class="bg-[#f5d033] text-black font-bold px-6 py-3 rounded">Enviar pre-reserva</button>
+    <p class="text-sm text-gray-400 mt-3">Sin compromiso: no se realiza ningún pago al enviar este formulario.</p>
+    <p id="solicitudError" role="alert" class="text-red-400 mt-3" hidden></p>
   </form>
+
+  <div id="solicitudOk" tabindex="-1" role="status" class="p-8 border border-[#f5d033] rounded bg-[#12141A]" hidden>
+    <p class="text-2xl font-bold text-[#f5d033] mb-2">¡Gracias!</p>
+    <p id="solicitudOkTexto" class="mb-2">Hemos recibido tu pre-reserva y te contestaremos a la mayor brevedad posible. También te enviaremos un correo de confirmación (si no lo ves, mira en la carpeta de spam).</p>
+    <p id="solicitudOkNota" class="text-gray-400">Recuerda: la pre-reserva es gratuita y sin compromiso y no bloquea plaza. Las plazas de Socio Fundador (#04 al #35) se asignan por orden de pago efectivo cuando se abra el plazo oficial de inscripción y pago.</p>
+  </div>
+  <span id="solicitudEmail" data-email={emailContacto} hidden></span>
 </section>
+
+<script>
+  const form = document.getElementById('solicitudForm') as HTMLFormElement | null;
+  if (form) {
+    const btn = document.getElementById('solicitudBtn') as HTMLButtonElement;
+    const errorEl = document.getElementById('solicitudError') as HTMLElement;
+    const okEl = document.getElementById('solicitudOk') as HTMLElement;
+    const emailContacto = (document.getElementById('solicitudEmail') as HTMLElement).dataset.email;
+
+    // Origen del enlace (utm_source / utm_medium), leído de la URL al enviar. No se guarda en el dispositivo.
+    const origenEnlace = () => {
+      const p = new URLSearchParams(location.search);
+      const s = p.get('utm_source');
+      return s ? [s, p.get('utm_medium')].filter(Boolean).join('/').slice(0, 60) : 'directo';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      errorEl.hidden = true;
+      btn.disabled = true;
+      const textoBtn = btn.textContent;
+      btn.textContent = 'Enviando…';
+
+      const data: Record<string, FormDataEntryValue> = Object.fromEntries(new FormData(form));
+      data.fuente = origenEnlace();
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const r = await fetch('/api/solicitud', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          signal: ctrl.signal
+        });
+        if (!r.ok) throw new Error('http ' + r.status);
+        form.hidden = true;
+        if (data.tipo !== 'socio' && data.tipo !== 'visitante') {
+          // Patrocinio o consulta: no es una pre-reserva.
+          (document.getElementById('solicitudOkTexto') as HTMLElement).textContent =
+            'Hemos recibido tu mensaje y te contestaremos a la mayor brevedad posible. También te enviaremos un correo de confirmación (si no lo ves, mira en la carpeta de spam).';
+          (document.getElementById('solicitudOkNota') as HTMLElement).hidden = true;
+        }
+        okEl.hidden = false;
+        okEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        okEl.focus({ preventScroll: true });
+      } catch {
+        errorEl.textContent = 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos a ' + emailContacto + '.';
+        errorEl.hidden = false;
+        btn.disabled = false;
+        btn.textContent = textoBtn;
+      } finally {
+        clearTimeout(timer);
+      }
+    });
+  }
+</script>
