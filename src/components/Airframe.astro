@@ -61,9 +61,11 @@ const aliadas = [
     ubicacion: 'Islas Canarias',
     web: { url: 'https://ascadron.com/', texto: 'ascadron.com' },
     redes: [
-      { tipo: 'facebook', url: 'https://www.facebook.com/ascadroncanarias/' }
+      { tipo: 'facebook', url: 'https://www.facebook.com/ascadroncanarias/' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/ascadron_/' },
+      { tipo: 'youtube', url: 'https://www.youtube.com/channel/UCeMgamKJWEgfPN4-l4McL3w' }
     ],
-    video: null
+    video: { id: 'bNm8F8quHCk', titulo: 'Colaboración de pilotos asociados a Ascadrón con ITC' }
   },
   {
     n: '04',
@@ -96,29 +98,27 @@ const aliadas = [
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
     {aliadas.map((a) => (
-      <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col justify-between space-y-4">
+      <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col">
         <div>
-          <div class="h-16 bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center p-2 mb-4">
+          <div class="h-16 bg-white border border-[#26282E] rounded flex items-center justify-center p-2 mb-4">
             <img src={a.logo} alt={`Logo ${a.nombre}`} loading="lazy" class="h-full w-auto max-w-full object-contain">
           </div>
           <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-1">Entidad Aliada {a.n}</p>
-          <h3 class="font-bold text-lg text-white mb-1">{a.nombre}</h3>
-          <p class="text-xs font-mono text-[#f5d033] uppercase mb-3">{a.ubicacion}</p>
-          <div class="text-xs font-mono text-gray-400 space-y-2 mb-4">
-            <p>Web: <a href={a.web.url} target="_blank" rel="noopener noreferrer" class="text-[#f5d033] hover:underline break-all">{a.web.texto}</a></p>
+          <h3 class="font-bold text-lg text-white mb-1 min-h-[1.75rem]">{a.nombre}</h3>
+          <p class="text-xs font-mono text-[#f5d033] uppercase mb-3 min-h-[2rem]">{a.ubicacion}</p>
+          <p class="text-xs font-mono text-gray-400 min-h-[1rem]">Web: <a href={a.web.url} target="_blank" rel="noopener noreferrer" class="text-[#f5d033] hover:underline break-all">{a.web.texto}</a></p>
+        </div>
+        <div class="mt-auto pt-4 space-y-3">
+          <div class="flex items-center gap-3 h-6 text-xs font-mono text-gray-400">
+            <span>Redes:</span>
             <div class="flex items-center gap-3">
-              <span>Redes:</span>
-              <div class="flex items-center gap-3">
-                {a.redes.map((r) => (
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${icons[r.tipo].label} de ${a.nombre}`} title={icons[r.tipo].label} class="text-gray-400 hover:text-[#f5d033] transition-colors">
-                    <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true" set:html={icons[r.tipo].svg}></svg>
-                  </a>
-                ))}
-              </div>
+              {a.redes.map((r) => (
+                <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${icons[r.tipo].label} de ${a.nombre}`} title={icons[r.tipo].label} class="text-gray-400 hover:text-[#f5d033] transition-colors">
+                  <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true" set:html={icons[r.tipo].svg}></svg>
+                </a>
+              ))}
             </div>
           </div>
-        </div>
-        <div>
           {a.video ? (
             <div data-yt={a.video.id} class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded overflow-hidden relative">
               <a href={`https://www.youtube.com/watch?v=${a.video.id}`} target="_blank" rel="noopener noreferrer" data-yt-play aria-label={`Reproducir vídeo: ${a.video.titulo}`} class="group block w-full h-full relative">
