@@ -123,7 +123,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
   try {
     const r = await brevo('smtp/email', {
       sender: { email: 'contacto@modo2.es', name: 'Web MODO 2' },
-      to: [{ email: 'directiva@modo2.es' }],
+      to: [{ email: 'directiva.m2@gmail.com' }],
       replyTo: { email, name: nombre },
       subject: `Nueva solicitud web: ${TIPOS[tipo]}`,
       textContent:
