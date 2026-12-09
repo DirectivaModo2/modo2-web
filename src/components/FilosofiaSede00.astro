@@ -42,10 +42,8 @@ const porcentajeOcupado = totalPlazas > 0 ? Math.min(100, Math.round((plazasOcup
         <p class="text-sm">Talleres, actividades, formaciones y lo que se nos ocurra o nos propongas.</p>
       </div>
       <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-        <div class="aspect-video overflow-hidden rounded border border-[#26282E] bg-[#0B0C0F] mb-3 flex flex-col items-center justify-center p-4 text-center">
-          <span class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-1">OSD // TELEMETRÍA SOCIAL</span>
-          <span class="font-mono text-sm font-bold text-[#f5d033] uppercase">VOZ ACTIVA · DÍA 01</span>
-          <span class="font-mono text-[10px] text-gray-400 uppercase mt-1">ARAGÓN · SIN ÁNIMO DE LUCRO</span>
+        <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-3">
+          <img src="/media/CRECIMIENTO COMPARTIDO.jpeg" alt="Crecimiento compartido MODO 2" class="w-full h-full object-cover object-center">
         </div>
         <h3 class="text-[#f5d033] font-bold mb-1">CRECIMIENTO COMPARTIDO</h3>
         <p class="text-sm">Tu voz cuenta desde el día 1 para dar forma a la asociación y progresar en la dirección adecuada.</p>
@@ -216,7 +214,7 @@ const porcentajeOcupado = totalPlazas > 0 ? Math.min(100, Math.round((plazasOcup
               src={item.src}
               alt={item.alt}
               loading="lazy"
-              class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition duration-500"
+              class={`w-full h-full object-cover ${item.src.includes('galeria-05') ? 'object-bottom' : 'object-center'} grayscale hover:grayscale-0 transition duration-500`}
             />
           </div>
         ))}

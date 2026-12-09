@@ -1,4 +1,85 @@
 ---
+// Iconos monocromos (trazo, currentColor) para redes sociales
+const icons: Record<string, { label: string; svg: string }> = {
+  instagram: {
+    label: 'Instagram',
+    svg: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>'
+  },
+  youtube: {
+    label: 'YouTube',
+    svg: '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>'
+  },
+  facebook: {
+    label: 'Facebook',
+    svg: '<path d="M14.2 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.2-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H8.4V13H11v8z" fill="currentColor"/>'
+  },
+  tiktok: {
+    label: 'TikTok',
+    svg: '<path d="M14 3.5v11.2a3.7 3.7 0 1 1-3.7-3.7M14 3.5c.3 2.4 1.9 4 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+  },
+  x: {
+    label: 'X',
+    svg: '<path d="M4.5 4.5l15 15M19.5 4.5l-15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+  }
+};
+
+// Vídeos fijados a mano (último vídeo público de cada canal, sin llamadas a API)
+const aliadas = [
+  {
+    n: '01',
+    nombre: 'Drones Extremadura',
+    logo: '/media/drones-extremadura.jpeg',
+    ubicacion: 'Alconchel (Badajoz), Extremadura',
+    web: { url: 'https://www.dronesxtremadura.org', texto: 'www.dronesxtremadura.org' },
+    redes: [
+      { tipo: 'instagram', url: 'https://www.instagram.com/dronesxtremadura?knvt=bm1lYW1jaHprdm84' },
+      { tipo: 'youtube', url: 'https://youtube.com/@dronesxtremadura?si=2giEHB4T-IFJRAIU' },
+      { tipo: 'facebook', url: 'https://www.facebook.com/share/1A5whqebxh/?mibextid=wwXIfr' },
+      { tipo: 'tiktok', url: 'https://www.tiktok.com/@drones.extremadura?_r=1&_t=ZN-9BlQrOl0njy' }
+    ],
+    video: { id: '999TV86puO4', titulo: 'Amanecer desde el Castillo de Alconchel' }
+  },
+  {
+    n: '02',
+    nombre: 'Málaga Dron',
+    logo: '/media/malaga-dron.png',
+    ubicacion: 'Mijas - Málaga',
+    web: { url: 'https://malagadron.es/', texto: 'malagadron.es' },
+    redes: [
+      { tipo: 'facebook', url: 'https://www.facebook.com/malagadron/' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/malagadronasoc/' },
+      { tipo: 'youtube', url: 'https://www.youtube.com/@asociacionmalagadron5323' },
+      { tipo: 'tiktok', url: 'https://www.tiktok.com/@malagadron' },
+      { tipo: 'x', url: 'https://x.com/MALAGADRON' }
+    ],
+    video: { id: 'kFdt8wY9Vbk', titulo: 'Travesía Ibiza-Málaga · Polaris · AMD' }
+  },
+  {
+    n: '03',
+    nombre: 'Ascadrón',
+    logo: '/media/ascadron.webp',
+    ubicacion: 'Islas Canarias',
+    web: { url: 'https://ascadron.com/', texto: 'ascadron.com' },
+    redes: [
+      { tipo: 'facebook', url: 'https://www.facebook.com/ascadroncanarias/' }
+    ],
+    video: null
+  },
+  {
+    n: '04',
+    nombre: 'ADT Drones',
+    logo: '/media/adt.webp',
+    ubicacion: 'Los Realejos, Tenerife',
+    web: { url: 'https://www.adtdrones.net/', texto: 'www.adtdrones.net' },
+    redes: [
+      { tipo: 'youtube', url: 'https://www.youtube.com/@ADTDRONES-cm2di' },
+      { tipo: 'facebook', url: 'https://www.facebook.com/people/ADT-Drones/61572918454173/?rdid=4uj4JzbcReSS2KrU&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BwTSVfCTh%2F' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/adt_drones?igsh=OTRkdjd3NmJ2bXly' },
+      { tipo: 'tiktok', url: 'https://www.tiktok.com/@adt.drones?_r=1&_t=ZN-92CZw7cxkVX' }
+    ],
+    video: { id: 'HWDpzyU7yms', titulo: 'Vuelo ADT · Camino a Los Quintos' }
+  }
+];
 ---
 <section id="airframe" class="max-w-7xl mx-auto py-16 px-4">
   <div class="mb-12 border-l-4 border-[#f5d033] pl-6 py-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -7,73 +88,75 @@
       <p class="text-[#f5d033] font-mono font-bold tracking-tight uppercase mt-1">Alianza de Iniciativas y Redes para el Fomento y Regulación de Aeronaves no tripuladas y su Marco en España</p>
     </div>
     <div class="h-20 md:h-24 w-auto flex-shrink-0 bg-[#12141A] border border-[#26282E] rounded p-2 flex items-center justify-center">
-      <img src="/media/airframe-logo.png" alt="Logo AIRFRAME" class="h-full w-auto object-contain">
+      <img src="/media/airframe.png" alt="Logo AIRFRAME" class="h-full w-auto object-contain">
     </div>
   </div>
 
-  <p class="mb-8 text-lg">Actualmente, la alianza está formada por 4 asociaciones a nivel nacional (MODO 2 más otras 3 entidades aliadas). Esta red estratégica de colaboración se activará próximamente para impulsar marcos comunes, defensa del sector y sinergias territoriales.</p>
+  <p class="mb-8 text-lg">Actualmente, la alianza está formada por 5 asociaciones a nivel nacional (MODO 2 más otras 4 entidades aliadas). Esta red estratégica de colaboración se activará próximamente para impulsar marcos comunes, defensa del sector y sinergias territoriales.</p>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-    <!-- Aliada 1 -->
-    <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col justify-between space-y-4">
-      <div>
-        <div class="h-16 bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center font-mono text-xs text-gray-500 uppercase tracking-widest mb-4 grayscale">
-          [ Logo Aliada 01 ]
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+    {aliadas.map((a) => (
+      <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col justify-between space-y-4">
+        <div>
+          <div class="h-16 bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center p-2 mb-4">
+            <img src={a.logo} alt={`Logo ${a.nombre}`} loading="lazy" class="h-full w-auto max-w-full object-contain">
+          </div>
+          <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-1">Entidad Aliada {a.n}</p>
+          <h3 class="font-bold text-lg text-white mb-1">{a.nombre}</h3>
+          <p class="text-xs font-mono text-[#f5d033] uppercase mb-3">{a.ubicacion}</p>
+          <div class="text-xs font-mono text-gray-400 space-y-2 mb-4">
+            <p>Web: <a href={a.web.url} target="_blank" rel="noopener noreferrer" class="text-[#f5d033] hover:underline break-all">{a.web.texto}</a></p>
+            <div class="flex items-center gap-3">
+              <span>Redes:</span>
+              <div class="flex items-center gap-3">
+                {a.redes.map((r) => (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${icons[r.tipo].label} de ${a.nombre}`} title={icons[r.tipo].label} class="text-gray-400 hover:text-[#f5d033] transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true" set:html={icons[r.tipo].svg}></svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-        <h3 class="font-bold text-lg text-white mb-1">Entidad Aliada 01</h3>
-        <p class="text-xs font-mono text-[#f5d033] uppercase mb-3">Ubicación · España</p>
-        <div class="text-xs font-mono text-gray-400 space-y-1 mb-4">
-          <p>Web: <span class="text-gray-500">Próximamente</span></p>
-          <p>Redes: <span class="text-gray-500">Próximamente</span></p>
-        </div>
-      </div>
-      <div>
-        <div class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center text-center p-4">
-          <p class="text-xs font-mono text-gray-500 uppercase">ESPACIO MULTIMEDIA / PUBLICACIÓN DESTACADA · Próximamente</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Aliada 2 -->
-    <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col justify-between space-y-4">
-      <div>
-        <div class="h-16 bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center font-mono text-xs text-gray-500 uppercase tracking-widest mb-4 grayscale">
-          [ Logo Aliada 02 ]
-        </div>
-        <h3 class="font-bold text-lg text-white mb-1">Entidad Aliada 02</h3>
-        <p class="text-xs font-mono text-[#f5d033] uppercase mb-3">Ubicación · España</p>
-        <div class="text-xs font-mono text-gray-400 space-y-1 mb-4">
-          <p>Web: <span class="text-gray-500">Próximamente</span></p>
-          <p>Redes: <span class="text-gray-500">Próximamente</span></p>
-        </div>
-      </div>
-      <div>
-        <div class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center text-center p-4">
-          <p class="text-xs font-mono text-gray-500 uppercase">ESPACIO MULTIMEDIA / PUBLICACIÓN DESTACADA · Próximamente</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Aliada 3 -->
-    <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg flex flex-col justify-between space-y-4">
-      <div>
-        <div class="h-16 bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center font-mono text-xs text-gray-500 uppercase tracking-widest mb-4 grayscale">
-          [ Logo Aliada 03 ]
-        </div>
-        <h3 class="font-bold text-lg text-white mb-1">Entidad Aliada 03</h3>
-        <p class="text-xs font-mono text-[#f5d033] uppercase mb-3">Ubicación · España</p>
-        <div class="text-xs font-mono text-gray-400 space-y-1 mb-4">
-          <p>Web: <span class="text-gray-500">Próximamente</span></p>
-          <p>Redes: <span class="text-gray-500">Próximamente</span></p>
+        <div>
+          {a.video ? (
+            <div data-yt={a.video.id} class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded overflow-hidden relative">
+              <a href={`https://www.youtube.com/watch?v=${a.video.id}`} target="_blank" rel="noopener noreferrer" data-yt-play aria-label={`Reproducir vídeo: ${a.video.titulo}`} class="group block w-full h-full relative">
+                <img src={`https://i.ytimg.com/vi/${a.video.id}/hqdefault.jpg`} alt={`Vídeo destacado: ${a.video.titulo}`} loading="lazy" class="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition duration-500">
+                <span class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-12 h-12 bg-[#f5d033] text-[#090A0D] flex items-center justify-center rounded">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+          ) : (
+            <div class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center text-center p-4">
+              <p class="text-xs font-mono text-gray-500 uppercase">ESPACIO MULTIMEDIA / PUBLICACIÓN DESTACADA · Próximamente</p>
+            </div>
+          )}
         </div>
       </div>
-      <div>
-        <div class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded flex items-center justify-center text-center p-4">
-          <p class="text-xs font-mono text-gray-500 uppercase">ESPACIO MULTIMEDIA / PUBLICACIÓN DESTACADA · Próximamente</p>
-        </div>
-      </div>
-    </div>
+    ))}
   </div>
 
-  <p class="text-sm text-gray-400 italic">Nota: Los perfiles y contenidos detallados de las asociaciones aliadas se incorporarán próximamente con motivo del lanzamiento oficial de AIRFRAME.</p>
+  <p class="text-sm text-gray-400 italic">Nota: Este directorio es un espacio vivo que irá evolucionando y actualizándose a medida que se incorporen nuevas asociaciones miembro a la red.</p>
 </section>
+
+<script>
+  // Facade ligero: el iframe de youtube-nocookie solo se crea al pulsar play
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    const link = box.querySelector<HTMLAnchorElement>('[data-yt-play]');
+    if (!link) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      iframe.title = link.getAttribute('aria-label') ?? 'Vídeo';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 w-full h-full border-0';
+      link.replaceWith(iframe);
+    });
+  });
+</script>

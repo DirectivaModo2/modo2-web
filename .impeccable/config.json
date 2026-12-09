@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-09T10:34:06.141Z",
+        "reason": "Body font mandated by project CLAUDE.md and DESIGN.md (existing design system, not introduced this session)"
+      }
+    ]
+  }
+}

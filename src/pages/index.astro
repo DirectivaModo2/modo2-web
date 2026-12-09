@@ -16,6 +16,7 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
     @tailwind base; @tailwind components; @tailwind utilities;
     body { background-color: #090A0D; color: #D1D5DB; font-family: 'Space Grotesk', sans-serif; }
     h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+    aside nav a[data-active="true"] { color: #f5d033; }
   </style>
 </head>
 <body class="text-[#D1D5DB]">
@@ -64,7 +65,7 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
                     <div class="space-y-1 text-left">
                         <p class="text-[#f5d033] font-bold uppercase tracking-widest mb-2">INFORMACIÓN LEGAL Y TRANSPARENCIA</p>
                         <p class="text-white"><strong>MODO 2</strong> · NIF: G26829788</p>
-                        <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026 (Sección Primera)</p>
+                        <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026</p>
                         <p>Domicilio Social: Zaragoza, Aragón</p>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto justify-end">
@@ -104,6 +105,19 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
     });
     document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    // Scroll spy: ilumina en el menú lateral el enlace de la sección visible
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('aside nav a[href^="#"]'));
+    const navIds = new Set(navLinks.map(a => a.getAttribute('href')!.slice(1)));
+    const setActive = (id: string) => {
+        navLinks.forEach(a => a.setAttribute('data-active', String(a.getAttribute('href') === '#' + id)));
+    };
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && navIds.has(entry.target.id)) setActive(entry.target.id);
+        });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    navIds.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
   </script>
 </body>
 </html>
