@@ -87,7 +87,7 @@ function htmlConfirmacion(nombre: string, tipo: string): string {
           <strong style="color:#111827;">Contacto y comunidad</strong><br>
           Web: <a href="https://modo2.es" style="${enlace}">modo2.es</a><br>
           Instagram: <a href="https://instagram.com/asociacion.modo2" style="${enlace}">@asociacion.modo2</a><br>
-          TikTok: <a href="https://tiktok.com/@aso.modo2" style="${enlace}">@aso.modo2</a><br>
+          TikTok: <a href="https://tiktok.com/@asociacion.modo2" style="${enlace}">@asociacion.modo2</a><br>
           Correo: <a href="mailto:contacto@modo2.es" style="${enlace}">contacto@modo2.es</a> · <a href="mailto:directiva@modo2.es" style="${enlace}">directiva@modo2.es</a>
         </td></tr>
       </table>
