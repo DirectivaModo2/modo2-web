@@ -1,5 +1,9 @@
+import { validarNombre, validarEmail, validarTelefono, esDesechable } from '../../src/lib/validacion';
+import { verificarPuzle } from '../../src/lib/puzle';
+
 interface Env {
   BREVO_API_KEY?: string;
+  PUZLE_SECRET?: string; // opcional: si no existe, el puzle se firma con BREVO_API_KEY
   GOOGLE_SHEETS_WEBHOOK_URL?: string; // URL de la aplicación web de Google Apps Script (opcional)
 }
 
@@ -14,7 +18,32 @@ const TIPOS: Record<string, string> = {
   duda: 'Consulta'
 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ERR_DOMINIO = 'El dominio de ese correo electrónico no parece válido. Revísalo antes de enviar.';
+
+// Comprueba por DNS-over-HTTPS que el dominio puede recibir correo (registros MX).
+// Rechaza solo cuando hay una respuesta clara (dominio inexistente o sin MX); si el DNS falla, no bloquea a nadie.
+async function dominioAceptaCorreo(dominio: string): Promise<boolean> {
+  try {
+    const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(dominio)}&type=MX`, {
+      headers: { accept: 'application/dns-json' },
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!r.ok) return true;
+    const dns = (await r.json()) as { Status?: number; Answer?: { type: number; data: string }[] };
+    if (dns.Status === 3) return false; // NXDOMAIN: el dominio no existe
+    if (dns.Status !== 0) return true; // SERVFAIL u otros: no concluyente
+    const mx = (dns.Answer || []).filter((a) => a.type === 15);
+    // "0 ." es un MX nulo (RFC 7505): el dominio declara que no recibe correo.
+    const validos = mx.filter((a) => {
+      const host = (a.data.split(/\s+/)[1] || '').replace(/\.$/, '');
+      return host !== '' && !esDesechable(host);
+    });
+    return validos.length > 0;
+  } catch (error) {
+    console.error('solicitud: no se pudo consultar el MX', error);
+    return true;
+  }
+}
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -120,20 +149,38 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 
   const nombre = linea(data.nombre, 100);
   const email = linea(data.email, 254).toLowerCase();
-  const telefono = linea(data.telefono, 30);
+  const prefijo = linea(data.prefijo, 6).toLowerCase();
+  const telefonoEntrada = linea(data.telefono, 30);
   const provincia = linea(data.provincia, 100);
   const info = texto(data.info, 1000);
   const fuente = linea(data.fuente, 60).toLowerCase().replace(/[^a-z0-9/_.\-]/g, '') || 'directo';
   const tipo = typeof data.tipo === 'string' && Object.prototype.hasOwnProperty.call(TIPOS, data.tipo) ? data.tipo : '';
 
-  if (!nombre || !EMAIL_RE.test(email) || !tipo || !data.rgpd) {
+  if (!tipo || !data.rgpd) {
     return json({ success: false, error: 'Faltan datos obligatorios o no son válidos' }, 400);
   }
+  const errorNombre = validarNombre(nombre);
+  if (errorNombre) return json({ success: false, error: errorNombre, campo: 'nombre' }, 400);
+  const errorEmail = validarEmail(email);
+  if (errorEmail) return json({ success: false, error: errorEmail, campo: 'email' }, 400);
+  const tel = validarTelefono(prefijo, telefonoEntrada);
+  if (tel.error) return json({ success: false, error: tel.error, campo: 'telefono' }, 400);
+  const telefono = tel.completo; // prefijo + número, sin espacios
 
   const apiKey = env.BREVO_API_KEY;
   if (!apiKey) {
     console.error('solicitud: falta la variable BREVO_API_KEY');
     return json({ success: false, error: 'Error procesando solicitud' }, 500);
+  }
+
+  // Puzle anti-bots: sin un puzle resuelto y firmado por este servidor no se procesa nada.
+  if (!(await verificarPuzle(env.PUZLE_SECRET || apiKey, data.puzle))) {
+    return json({ success: false, error: 'Resuelve de nuevo el puzle de verificación.', campo: 'puzle' }, 400);
+  }
+
+  // El correo debe poder recibir mensajes (MX). Se comprueba antes de guardar nada y antes de dar el "¡Gracias!".
+  if (!(await dominioAceptaCorreo(email.slice(email.lastIndexOf('@') + 1)))) {
+    return json({ success: false, error: ERR_DOMINIO, campo: 'email' }, 400);
   }
 
   const brevo = (ruta: string, cuerpo: unknown) =>

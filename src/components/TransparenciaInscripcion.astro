@@ -23,15 +23,32 @@ const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D31
     </div>
   </div>
 
-  <form id="solicitudForm" class="relative p-8 border border-[#26282E] rounded bg-[#12141A]">
-    <label class="sr-only" for="sol-nombre">Nombre y apellidos</label>
-    <input id="sol-nombre" type="text" name="nombre" autocomplete="name" maxlength="100" placeholder="Nombre y apellidos" required class={campo}>
+  <form id="solicitudForm" novalidate class="relative p-8 border border-[#26282E] rounded bg-[#12141A]">
+    <label class="sr-only" for="sol-nombre">Nombre y apellidos, o tu nick / usuario de redes</label>
+    <input id="sol-nombre" type="text" name="nombre" autocomplete="name" maxlength="100" placeholder="Nombre y apellidos (o tu nick / @usuario)" required class={campo}>
+    <p id="err-nombre" class="text-red-400 text-sm -mt-3 mb-4" role="alert" hidden></p>
 
     <label class="sr-only" for="sol-email">Correo electrónico</label>
     <input id="sol-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="Correo electrónico" required class={campo}>
+    <p id="err-email" class="text-red-400 text-sm -mt-3 mb-4" role="alert" hidden></p>
 
     <label class="sr-only" for="sol-telefono">Teléfono (opcional)</label>
-    <input id="sol-telefono" type="tel" name="telefono" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="Teléfono (opcional)" class={campo}>
+    <div class="flex gap-2">
+      <label class="sr-only" for="sol-prefijo">Prefijo internacional</label>
+      <select id="sol-prefijo" name="prefijo" class="shrink-0 w-[6.5rem] mb-4 px-2 py-3 text-base bg-[#0B0C0F] border border-[#2D3139] text-white focus:border-[#f5d033]">
+        <option value="+34" selected>ES +34</option>
+        <option value="+33">FR +33</option>
+        <option value="+351">PT +351</option>
+        <option value="+376">AD +376</option>
+        <option value="+44">GB +44</option>
+        <option value="+49">DE +49</option>
+        <option value="+39">IT +39</option>
+        <option value="+1">US/CA +1</option>
+        <option value="otro">Otro</option>
+      </select>
+      <input id="sol-telefono" type="tel" name="telefono" inputmode="tel" autocomplete="tel-national" maxlength="30" placeholder="Teléfono (opcional)" class={campo + " min-w-0"}>
+    </div>
+    <p id="err-telefono" class="text-red-400 text-sm -mt-3 mb-4" role="alert" hidden></p>
 
     <label class="sr-only" for="sol-provincia">Provincia / Localidad (opcional)</label>
     <input id="sol-provincia" type="text" name="provincia" autocomplete="address-level1" maxlength="100" placeholder="Provincia / Localidad (opcional)" class={campo}>
@@ -57,7 +74,18 @@ const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D31
       <input type="checkbox" name="rgpd" required class="mr-2"> Acepto las normas básicas y he leído la <a href="/privacidad/" target="_blank" rel="noopener" class="text-[#f5d033] hover:underline">Política de Privacidad</a> (RGPD)
     </label>
 
-    <button type="submit" id="solicitudBtn" class="bg-[#f5d033] text-black font-bold px-6 py-3 rounded">Enviar pre-reserva</button>
+    <!-- Verificación anti-bots: puzle deslizante (se carga al llegar al formulario) -->
+    <div id="puzle" class="mb-5">
+      <p id="puzleAyuda" class="text-sm text-gray-300 mb-2">Verificación anti-bots: arrastra la pieza hasta encajarla en el hueco.</p>
+      <div id="puzleArea" class="relative w-full max-w-[320px] aspect-video overflow-hidden border border-[#26282E] bg-[#0B0C0F] select-none" style="touch-action:none">
+        <div id="puzleHueco" class="absolute border-2 border-dashed border-white/80 bg-black/60" hidden></div>
+        <div id="puzlePieza" role="slider" tabindex="0" aria-label="Pieza del puzle: arrástrala o usa las flechas del teclado" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" class="absolute border-2 border-[#f5d033] cursor-grab" style="touch-action:none" hidden></div>
+      </div>
+      <p id="puzleEstado" class="text-sm mt-2 text-gray-400" role="status">Cargando verificación…</p>
+      <button type="button" id="puzleReintentar" class="mt-1 text-sm text-[#f5d033] underline" hidden>Reintentar</button>
+    </div>
+
+    <button type="submit" id="solicitudBtn" disabled class="bg-[#f5d033] text-black font-bold px-6 py-3 rounded disabled:opacity-50 disabled:cursor-not-allowed">Enviar pre-reserva</button>
     <p class="text-sm text-gray-400 mt-3">Sin compromiso: no se realiza ningún pago al enviar este formulario.</p>
     <p id="solicitudError" role="alert" class="text-red-400 mt-3" hidden></p>
   </form>
@@ -71,12 +99,20 @@ const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D31
 </section>
 
 <script>
+  import { validarNombre, validarEmail, validarTelefono } from '../lib/validacion';
+
   const form = document.getElementById('solicitudForm') as HTMLFormElement | null;
   if (form) {
     const btn = document.getElementById('solicitudBtn') as HTMLButtonElement;
     const errorEl = document.getElementById('solicitudError') as HTMLElement;
     const okEl = document.getElementById('solicitudOk') as HTMLElement;
     const emailContacto = (document.getElementById('solicitudEmail') as HTMLElement).dataset.email;
+    const campoEl = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const errCampo: Record<string, HTMLElement> = {
+      nombre: document.getElementById('err-nombre') as HTMLElement,
+      email: document.getElementById('err-email') as HTMLElement,
+      telefono: document.getElementById('err-telefono') as HTMLElement
+    };
 
     // Origen del enlace (utm_source / utm_medium), leído de la URL al enviar. No se guarda en el dispositivo.
     const origenEnlace = () => {
@@ -85,16 +121,169 @@ const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D31
       return s ? [s, p.get('utm_medium')].filter(Boolean).join('/').slice(0, 60) : 'directo';
     };
 
+    // ---------- Validación de campos (mismas reglas que el servidor) ----------
+    const ponerError = (campo: string, msg: string | null) => {
+      const el = errCampo[campo];
+      el.textContent = msg || '';
+      el.hidden = !msg;
+      campoEl(campo).setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+    const comprobar = {
+      nombre: () => validarNombre(campoEl('nombre').value),
+      email: () => validarEmail(campoEl('email').value),
+      telefono: () => validarTelefono(campoEl('prefijo').value, campoEl('telefono').value).error || null
+    };
+    (Object.keys(comprobar) as (keyof typeof comprobar)[]).forEach((c) => {
+      campoEl(c).addEventListener('blur', () => ponerError(c, comprobar[c]()));
+      campoEl(c).addEventListener('input', () => { if (!errCampo[c].hidden) ponerError(c, comprobar[c]()); });
+    });
+    campoEl('prefijo').addEventListener('change', () => { if (campoEl('telefono').value) ponerError('telefono', comprobar.telefono()); });
+
+    // ---------- Puzle deslizante anti-bots ----------
+    const area = document.getElementById('puzleArea') as HTMLElement;
+    const hueco = document.getElementById('puzleHueco') as HTMLElement;
+    const pieza = document.getElementById('puzlePieza') as HTMLElement;
+    const estado = document.getElementById('puzleEstado') as HTMLElement;
+    const btnReintentar = document.getElementById('puzleReintentar') as HTMLButtonElement;
+    const IMG = '/media/hero-poster.jpg'; // 1280x720 (16:9), ~22 KB
+    const TAM = 160; // lado de la pieza en milésimas del ancho (debe coincidir con el servidor: x ≤ 800, y ≤ 600)
+    const TOLERANCIA = 25; // milésimas
+
+    type Puzle = { x: number; y: number; exp: number; token: string };
+    let puzle: Puzle | null = null;
+    let resuelto = false;
+    let datosPuzle: Record<string, unknown> | null = null;
+    let pos = 0; // posición horizontal de la pieza, en milésimas del ancho
+    let arrastrando = false, inicioX = 0, inicioPos = 0, t0 = 0, muestras = 0;
+
+    const dibujar = () => {
+      if (!puzle) return;
+      const W = area.clientWidth, H = area.clientHeight, L = (TAM / 1000) * W;
+      const hx = (puzle.x / 1000) * W, hy = (puzle.y / 1000) * H;
+      area.style.backgroundImage = `url(${IMG})`;
+      area.style.backgroundSize = '100% 100%';
+      Object.assign(hueco.style, { left: hx + 'px', top: hy + 'px', width: L + 'px', height: L + 'px' });
+      Object.assign(pieza.style, {
+        top: hy + 'px', width: L + 'px', height: L + 'px', left: (pos / 1000) * W + 'px',
+        backgroundImage: `url(${IMG})`, backgroundSize: `${W}px ${H}px`,
+        backgroundPosition: `-${hx}px -${hy}px`, backgroundOrigin: 'border-box'
+      });
+      pieza.setAttribute('aria-valuenow', String(Math.round(pos)));
+    };
+    const mover = (p: number) => { pos = Math.max(0, Math.min(1000 - TAM, p)); dibujar(); };
+
+    const bloquear = (msg: string, clase = 'text-gray-400') => {
+      estado.textContent = msg;
+      estado.className = 'text-sm mt-2 ' + clase;
+    };
+
+    const evaluar = () => {
+      if (!puzle) return;
+      if (Math.abs(pos - puzle.x) <= TOLERANCIA) {
+        datosPuzle = { ...puzle, px: Math.round(pos), ms: Math.max(1, Math.round(performance.now() - t0)), n: muestras };
+        resuelto = true;
+        mover(puzle.x);
+        pieza.style.cursor = 'default';
+        pieza.setAttribute('tabindex', '-1');
+        bloquear('✔ Verificación completada.', 'text-[#f5d033]');
+        btn.disabled = false;
+      } else {
+        bloquear('No encaja. Prueba otra vez.', 'text-red-400');
+        pieza.style.transition = 'left .2s';
+        mover(0);
+        setTimeout(() => (pieza.style.transition = ''), 250);
+      }
+      t0 = 0; muestras = 0;
+    };
+
+    pieza.addEventListener('pointerdown', (e) => {
+      if (resuelto || !puzle) return;
+      e.preventDefault();
+      arrastrando = true;
+      pieza.setPointerCapture(e.pointerId);
+      inicioX = e.clientX; inicioPos = pos; t0 = performance.now(); muestras = 0;
+      pieza.style.cursor = 'grabbing';
+    });
+    pieza.addEventListener('pointermove', (e) => {
+      if (!arrastrando) return;
+      muestras++;
+      mover(inicioPos + ((e.clientX - inicioX) / area.clientWidth) * 1000);
+    });
+    const soltar = () => {
+      if (!arrastrando) return;
+      arrastrando = false;
+      pieza.style.cursor = 'grab';
+      evaluar();
+    };
+    pieza.addEventListener('pointerup', soltar);
+    pieza.addEventListener('pointercancel', soltar);
+    // Cinturón y tirantes para navegadores táctiles antiguos: nada de scroll mientras se arrastra la pieza.
+    area.addEventListener('touchmove', (e) => { if (arrastrando) e.preventDefault(); }, { passive: false });
+    // Teclado (accesibilidad): flechas para mover la pieza.
+    pieza.addEventListener('keydown', (e) => {
+      if (resuelto || !puzle || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      if (!t0) t0 = performance.now();
+      muestras++;
+      mover(pos + (e.key === 'ArrowRight' ? 12 : -12));
+      if (Math.abs(pos - puzle.x) <= TOLERANCIA) evaluar();
+    });
+    window.addEventListener('resize', dibujar);
+
+    const cargarPuzle = async () => {
+      resuelto = false; datosPuzle = null; puzle = null; pos = 0; t0 = 0; muestras = 0;
+      btn.disabled = true;
+      btnReintentar.hidden = true;
+      hueco.hidden = true; pieza.hidden = true;
+      pieza.setAttribute('tabindex', '0');
+      bloquear('Cargando verificación…');
+      try {
+        const r = await fetch('/api/puzle', { cache: 'no-store' });
+        if (!r.ok) throw new Error('http ' + r.status);
+        puzle = await r.json();
+        hueco.hidden = false; pieza.hidden = false;
+        dibujar();
+        bloquear('');
+      } catch {
+        bloquear('No se pudo cargar la verificación. Reinténtalo o escríbenos a ' + emailContacto + '.', 'text-red-400');
+        btnReintentar.hidden = false;
+      }
+    };
+    btnReintentar.addEventListener('click', cargarPuzle);
+
+    // El puzle se pide al acercarse al formulario (no pesa en la carga inicial de la página).
+    let pedido = false;
+    const pedirUnaVez = () => { if (!pedido) { pedido = true; cargarPuzle(); } };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); pedirUnaVez(); } }, { rootMargin: '300px' });
+      io.observe(form);
+    } else pedirUnaVez();
+
+    // ---------- Envío ----------
+    const mostrarError = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = false; };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (btn.disabled) return;
       errorEl.hidden = true;
+
+      let primero: string | null = null;
+      (Object.keys(comprobar) as (keyof typeof comprobar)[]).forEach((c) => {
+        const msg = comprobar[c]();
+        ponerError(c, msg);
+        if (msg && !primero) primero = c;
+      });
+      if (primero) { campoEl(primero).focus(); return; }
+      if (!campoEl('rgpd').checked) { mostrarError('Para enviar, marca la casilla de aceptación y Política de Privacidad.'); return; }
+      if (!resuelto || !datosPuzle) { mostrarError('Resuelve primero el puzle de verificación.'); return; }
+
       btn.disabled = true;
       const textoBtn = btn.textContent;
       btn.textContent = 'Enviando…';
 
-      const data: Record<string, FormDataEntryValue> = Object.fromEntries(new FormData(form));
+      const data: Record<string, unknown> = Object.fromEntries(new FormData(form));
       data.fuente = origenEnlace();
+      data.puzle = datosPuzle;
 
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15000);
@@ -105,7 +294,19 @@ const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D31
           body: JSON.stringify(data),
           signal: ctrl.signal
         });
+        let j: { error?: string; campo?: string } | null = null;
+        try { j = await r.json(); } catch { /* respuesta sin JSON */ }
+
+        if (r.status === 400 && j && j.error) {
+          // Error de validación explicado por el servidor: se muestra tal cual y no se da el "¡Gracias!".
+          if (j.campo === 'puzle') { mostrarError(j.error); await cargarPuzle(); }
+          else if (j.campo && errCampo[j.campo]) { ponerError(j.campo, j.error); campoEl(j.campo).focus(); btn.disabled = false; }
+          else { mostrarError(j.error); btn.disabled = false; }
+          btn.textContent = textoBtn;
+          return;
+        }
         if (!r.ok) throw new Error('http ' + r.status);
+
         form.hidden = true;
         if (data.tipo !== 'socio' && data.tipo !== 'visitante') {
           // Patrocinio o consulta: no es una pre-reserva.
@@ -117,8 +318,7 @@ const campo = "w-full mb-4 px-3 py-3 text-base bg-[#0B0C0F] border border-[#2D31
         okEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         okEl.focus({ preventScroll: true });
       } catch {
-        errorEl.textContent = 'No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos a ' + emailContacto + '.';
-        errorEl.hidden = false;
+        mostrarError('No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos a ' + emailContacto + '.');
         btn.disabled = false;
         btn.textContent = textoBtn;
       } finally {
