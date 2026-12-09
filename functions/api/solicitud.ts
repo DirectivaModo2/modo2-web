@@ -88,14 +88,14 @@ function htmlConfirmacion(nombre: string, tipo: string): string {
           Web: <a href="https://modo2.es" style="${enlace}">modo2.es</a><br>
           Instagram: <a href="https://instagram.com/asociacion.modo2" style="${enlace}">@asociacion.modo2</a><br>
           TikTok: <a href="https://tiktok.com/@aso.modo2" style="${enlace}">@aso.modo2</a><br>
-          Correo: <a href="mailto:directiva.m2@gmail.com" style="${enlace}">directiva.m2@gmail.com</a>
+          Correo: <a href="mailto:contacto@modo2.es" style="${enlace}">contacto@modo2.es</a> · <a href="mailto:directiva@modo2.es" style="${enlace}">directiva@modo2.es</a>
         </td></tr>
       </table>
     </td></tr>
     <tr><td style="padding:20px 28px 28px 28px;background-color:#f9fafb;border-top:1px solid #e5e7eb;">
       <p style="margin:0 0 10px 0;${pie}"><strong>MODO 2</strong> · NIF: G26829788 · Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026 · Zaragoza, Aragón.</p>
       <p style="margin:0 0 10px 0;${pie}">Este mensaje y sus archivos adjuntos van dirigidos exclusivamente a su destinatario y pueden contener información confidencial. Si has recibido este correo por error, te rogamos que nos lo comuniques respondiendo a este mensaje y procedas a su eliminación.</p>
-      <p style="margin:0;${pie}">Tratamos tus datos conforme al RGPD exclusivamente para gestionar tu solicitud o pre-reserva. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <a href="mailto:directiva.m2@gmail.com" style="color:#6b7280;text-decoration:underline;">directiva.m2@gmail.com</a>. Consulta nuestra Política de Privacidad en <a href="https://modo2.es/privacidad/" style="color:#6b7280;text-decoration:underline;">https://modo2.es/privacidad/</a>.</p>
+      <p style="margin:0;${pie}">Tratamos tus datos conforme al RGPD exclusivamente para gestionar tu solicitud o pre-reserva. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <a href="mailto:contacto@modo2.es" style="color:#6b7280;text-decoration:underline;">contacto@modo2.es</a> o <a href="mailto:directiva@modo2.es" style="color:#6b7280;text-decoration:underline;">directiva@modo2.es</a>. Consulta nuestra Política de Privacidad en <a href="https://modo2.es/privacidad/" style="color:#6b7280;text-decoration:underline;">https://modo2.es/privacidad/</a>.</p>
     </td></tr>
   </table>
 </td></tr>
