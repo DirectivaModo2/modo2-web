@@ -1,0 +1,82 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import { siteConfig } from '../../config/site';
+
+const plazasOcupadas = siteConfig.plazasOcupadas;
+const totalPlazas = siteConfig.totalPlazas;
+const plazasAbiertas = Math.max(0, totalPlazas - plazasOcupadas);
+const porcentajeOcupado = totalPlazas > 0 ? Math.min(100, Math.round((plazasOcupadas / totalPlazas) * 100)) : 0;
+---
+<SubpageLayout
+  title="Impulso Fundador — MODO 2 | Plazas de socio fundador en Zaragoza, Aragón"
+  description="Impulso Fundador de MODO 2: plazas de socio fundador de la comunidad de drones y FPV en Zaragoza, Aragón. Estado de adjudicación y condiciones."
+  path="/impulso-fundador/"
+>
+<section class="max-w-7xl mx-auto py-16 px-4">
+  <div class="mb-12 border-l-4 border-[#f5d033] pl-6 py-2">
+    <h1 class="text-4xl font-bold">IMPULSO FUNDADOR</h1>
+    <p class="text-[#f5d033] font-mono font-bold tracking-tighter uppercase mt-1">PRÓXIMAMENTE · APERTURA CUOTAS 2027</p>
+  </div>
+
+  <p class="mb-2 text-lg">Se abrirá muy pronto en las próximas semanas cuando activemos las cuotas para <strong>2027</strong>. Mientras tanto, quien quiera puede dejar su pre-reserva o consulta en el formulario al final de la web.</p>
+  <p class="text-gray-400 italic text-sm mb-6">Esta sección aún no está activada.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 items-start">
+    <div class="space-y-4">
+      <div class="bg-[#12141A] p-6 rounded-lg border border-[#26282E]">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xl font-bold uppercase">Estado de la convocatoria</h3>
+          <span class="font-mono text-xs px-2 py-1 bg-[#0B0C0F] border border-[#26282E] text-[#f5d033] rounded uppercase">
+            CONVOCATORIA 2027
+          </span>
+        </div>
+        <p class="font-mono text-sm uppercase text-gray-300">
+          {totalPlazas} plazas fundadoras totales: <span class="text-[#f5d033] font-bold">{plazasOcupadas}</span> adjudicadas + <span class="text-white font-bold">{plazasAbiertas}</span> abiertas
+        </p>
+      </div>
+
+      <!-- Indicador visual HUD / Telemetría conectado a src/config/site.ts -->
+      <div class="bg-[#12141A] p-6 rounded-lg border border-[#26282E]">
+        <div class="flex items-center justify-between font-mono text-xs uppercase mb-2">
+          <span class="text-gray-400 tracking-wider">TELEMETRÍA // PROGRESO FUNDADOR</span>
+          <span class="text-[#f5d033] font-bold">{porcentajeOcupado}% ({plazasOcupadas} de {totalPlazas} plazas fundadoras)</span>
+        </div>
+        <div
+          class="w-full bg-[#26282E] rounded-full h-4 overflow-hidden border border-[#2D3139]"
+          role="progressbar"
+          aria-valuenow={plazasOcupadas}
+          aria-valuemin={0}
+          aria-valuemax={totalPlazas}
+          aria-label="Progreso de plazas fundadoras"
+        >
+          <div
+            class="bg-[#f5d033] h-full rounded-full transition-all duration-500"
+            style={`width: ${porcentajeOcupado}%`}
+          ></div>
+        </div>
+        <div class="flex justify-between font-mono text-[11px] text-gray-500 uppercase mt-2">
+          <span>00 · INICIO</span>
+          <span>OCUPADAS: {plazasOcupadas}</span>
+          <span>DISPONIBLES: {plazasAbiertas}</span>
+          <span>META · {totalPlazas}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+        <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
+            <p class="text-sm font-bold uppercase text-[#f5d033] mb-1">Beneficio #01</p>
+            <p>Distintivo único numerado (#04 al #35), tu carnet oficial (haremos el pedido conjunto al completar las 32 plazas para sacar mejor precio) y los regalitos de bienvenida que estamos preparando.</p>
+        </div>
+        <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
+            <p class="text-sm font-bold uppercase text-[#f5d033] mb-1">Beneficio #02</p>
+            <p>Voz directa desde el día 1 para dar forma a la asociación y progresar en la dirección adecuada.</p>
+        </div>
+        <div class="p-4 border border-[#26282E] rounded bg-[#12141A]">
+            <p class="text-sm font-bold uppercase text-[#f5d033] mb-1">Beneficio #03</p>
+            <p>Cuota fija de 50 €/año sin cuota de inscripción para el año 2027.</p>
+        </div>
+    </div>
+  </div>
+</section>
+</SubpageLayout>
