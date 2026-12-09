@@ -27,12 +27,10 @@ const linea = (v: unknown, max: number): string =>
 const texto = (v: unknown, max: number): string =>
   typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000B-\u001F\u007F]+/g, ' ').trim().slice(0, max) : '';
 
-function textoConfirmacion(nombre: string, tipo: string): string {
-  const firma = '\n\nAtentamente,\nMODO 2\nZaragoza';
-
+// Párrafos del correo de confirmación (sin saludo ni firma). Se usan para la versión HTML y la de texto plano.
+function parrafosConfirmacion(tipo: string): string[] {
   if (tipo === 'socio' || tipo === 'visitante') {
     const partes = [
-      `Hola ${nombre},`,
       'Hemos recibido tu pre-reserva en MODO 2.',
       'Es gratuita y sin compromiso: no supone ningún pago, no te obliga a hacerte socio ni a comprar entrada de día, y no bloquea plaza. Solo nos sirve para recoger interés real y estimar cuánta gente quiere venir.',
       'Apertura del parque: próximamente, fecha en confirmación con el Ayuntamiento.'
@@ -47,10 +45,62 @@ function textoConfirmacion(nombre: string, tipo: string): string {
       );
     }
     partes.push('Nos pondremos en contacto contigo para informarte.');
-    return partes.join('\n\n') + firma;
+    return partes;
   }
 
-  return `Hola ${nombre},\n\nHemos recibido tu mensaje correctamente. Nos pondremos en contacto contigo a la mayor brevedad.${firma}`;
+  return ['Hemos recibido tu mensaje correctamente. Nos pondremos en contacto contigo a la mayor brevedad.'];
+}
+
+function textoConfirmacion(nombre: string, tipo: string): string {
+  return [`Hola ${nombre},`, ...parrafosConfirmacion(tipo)].join('\n\n') + '\n\nAtentamente,\nMODO 2\nZaragoza';
+}
+
+const escHtml = (v: string): string =>
+  v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// Correo HTML: maquetación con tablas y estilos en línea (compatible con Gmail, Outlook y móviles).
+function htmlConfirmacion(nombre: string, tipo: string): string {
+  const fuente = "font-family:Arial,Helvetica,sans-serif";
+  const enlace = 'color:#111827;text-decoration:underline;font-weight:bold';
+  const parrafos = parrafosConfirmacion(tipo)
+    .map((p) => `<p style="margin:0 0 16px 0;${fuente};font-size:16px;line-height:1.6;color:#1f2937;">${escHtml(p)}</p>`)
+    .join('');
+  const pie = `${fuente};font-size:11px;line-height:1.5;color:#6b7280;`;
+
+  return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirmación de solicitud - MODO 2</title></head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f4f6;">
+<tr><td align="center" style="padding:24px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;">
+    <tr><td align="center" style="background-color:#090A0D;padding:24px 16px;border-bottom:4px solid #f5d033;">
+      <a href="https://modo2.es" style="text-decoration:none;"><img src="https://modo2.es/logo-m2.png" alt="MODO 2" width="140" style="display:block;margin:0 auto;width:140px;max-width:140px;height:auto;border:0;"></a>
+    </td></tr>
+    <tr><td style="padding:32px 28px 8px 28px;">
+      <p style="margin:0 0 16px 0;${fuente};font-size:20px;font-weight:bold;color:#111827;">Hola ${escHtml(nombre)},</p>
+      ${parrafos}
+      <p style="margin:24px 0 0 0;${fuente};font-size:16px;line-height:1.6;color:#1f2937;">Atentamente,<br><strong>MODO 2</strong><br>Zaragoza</p>
+    </td></tr>
+    <tr><td style="padding:24px 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e5e7eb;">
+        <tr><td style="padding-top:20px;${fuente};font-size:14px;line-height:1.8;color:#374151;">
+          <strong style="color:#111827;">Contacto y comunidad</strong><br>
+          Web: <a href="https://modo2.es" style="${enlace}">modo2.es</a><br>
+          Instagram: <a href="https://instagram.com/asociacion.modo2" style="${enlace}">@asociacion.modo2</a><br>
+          TikTok: <a href="https://tiktok.com/@aso.modo2" style="${enlace}">@aso.modo2</a><br>
+          Correo: <a href="mailto:directiva.m2@gmail.com" style="${enlace}">directiva.m2@gmail.com</a>
+        </td></tr>
+      </table>
+    </td></tr>
+    <tr><td style="padding:20px 28px 28px 28px;background-color:#f9fafb;border-top:1px solid #e5e7eb;">
+      <p style="margin:0 0 10px 0;${pie}"><strong>MODO 2</strong> · NIF: G26829788 · Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026 · Zaragoza, Aragón.</p>
+      <p style="margin:0 0 10px 0;${pie}">Este mensaje y sus archivos adjuntos van dirigidos exclusivamente a su destinatario y pueden contener información confidencial. Si has recibido este correo por error, te rogamos que nos lo comuniques respondiendo a este mensaje y procedas a su eliminación.</p>
+      <p style="margin:0;${pie}">Tratamos tus datos conforme al RGPD exclusivamente para gestionar tu solicitud o pre-reserva. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <a href="mailto:directiva.m2@gmail.com" style="color:#6b7280;text-decoration:underline;">directiva.m2@gmail.com</a>. Consulta nuestra Política de Privacidad en <a href="https://modo2.es/privacidad/" style="color:#6b7280;text-decoration:underline;">https://modo2.es/privacidad/</a>.</p>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body></html>`;
 }
 
 export async function onRequestPost(context: { request: Request; env: Env }) {
@@ -159,6 +209,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       sender: { email: 'contacto@modo2.es', name: 'MODO 2' },
       to: [{ email, name: nombre }],
       subject: 'Confirmación de solicitud - MODO 2',
+      htmlContent: htmlConfirmacion(nombre, tipo),
       textContent: textoConfirmacion(nombre, tipo)
     });
     if (!r.ok) console.error(`solicitud: confirmación no enviada (${r.status}): ${await r.text()}`);
