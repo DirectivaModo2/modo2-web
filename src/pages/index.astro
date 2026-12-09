@@ -5,6 +5,10 @@ import Airframe from '../components/Airframe.astro';
 import CalendarioActividades from '../components/CalendarioActividades.astro';
 import TransparenciaInscripcion from '../components/TransparenciaInscripcion.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/400.css';
 ---
 <html lang="es" class="scroll-smooth">
 <head>
@@ -38,7 +42,6 @@ import CookieBanner from '../components/CookieBanner.astro';
   })} />
   <link rel="icon" href="/logo-m2.png" />
   <style is:global>
-    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono&display=swap');
     @tailwind base; @tailwind components; @tailwind utilities;
     body { background-color: #090A0D; color: #D1D5DB; font-family: 'Space Grotesk', sans-serif; }
     h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; }
@@ -105,9 +108,9 @@ import CookieBanner from '../components/CookieBanner.astro';
                 <div data-nosnippet class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono">
                     <p>&copy; 2026 MODO 2. Todos los derechos reservados.</p>
                     <div class="space-x-4">
-                        <a href="#" class="hover:text-[#f5d033]">Aviso Legal</a>
-                        <a href="#" class="hover:text-[#f5d033]">Privacidad RGPD</a>
-                        <a href="#" data-cookie-settings class="hover:text-[#f5d033]">Cookies</a>
+                        <a href="/aviso-legal/" class="hover:text-[#f5d033]">Aviso Legal</a>
+                        <a href="/privacidad/" class="hover:text-[#f5d033]">Privacidad RGPD</a>
+                        <a href="/cookies/" class="hover:text-[#f5d033]">Cookies</a>
                     </div>
                 </div>
 

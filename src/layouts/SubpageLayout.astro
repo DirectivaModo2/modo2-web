@@ -1,5 +1,9 @@
 ---
 import CookieBanner from '../components/CookieBanner.astro';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/400.css';
 
 interface Props {
   title: string;
@@ -29,7 +33,6 @@ const url = `https://modo2.es${path}`;
   <meta name="twitter:description" content={description} />
   <link rel="icon" href="/logo-m2.png" />
   <style is:global>
-    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono&display=swap');
     @tailwind base; @tailwind components; @tailwind utilities;
     body { background-color: #090A0D; color: #D1D5DB; font-family: 'Space Grotesk', sans-serif; }
     h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; }
@@ -66,7 +69,11 @@ const url = `https://modo2.es${path}`;
     <div data-nosnippet class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-2">
       <p>MODO 2 · Zaragoza, Aragón</p>
       <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026</p>
-      <a href="#" data-cookie-settings class="hover:text-[#f5d033]">Cookies</a>
+      <div class="space-x-4">
+        <a href="/aviso-legal/" class="hover:text-[#f5d033]">Aviso Legal</a>
+        <a href="/privacidad/" class="hover:text-[#f5d033]">Privacidad RGPD</a>
+        <a href="/cookies/" class="hover:text-[#f5d033]">Cookies</a>
+      </div>
     </div>
   </footer>
   <CookieBanner />
