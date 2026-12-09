@@ -122,7 +122,7 @@ const aliadas = [
           {a.video ? (
             <div data-yt={a.video.id} class="aspect-video bg-[#0B0C0F] border border-[#26282E] rounded overflow-hidden relative">
               <a href={`https://www.youtube.com/watch?v=${a.video.id}`} target="_blank" rel="noopener noreferrer" data-yt-play aria-label={`Reproducir vídeo: ${a.video.titulo}`} class="group block w-full h-full relative">
-                <img src={`https://i.ytimg.com/vi/${a.video.id}/hqdefault.jpg`} alt={`Vídeo destacado: ${a.video.titulo}`} loading="lazy" class="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition duration-500">
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-thumb={`https://i.ytimg.com/vi/${a.video.id}/hqdefault.jpg`} alt={`Vídeo destacado: ${a.video.titulo}`} loading="lazy" class="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition duration-500">
                 <span class="absolute inset-0 flex items-center justify-center">
                   <span class="w-12 h-12 bg-[#f5d033] text-[#090A0D] flex items-center justify-center rounded">
                     <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
@@ -144,6 +144,18 @@ const aliadas = [
 </section>
 
 <script>
+  // Las miniaturas vienen de i.ytimg.com (Google): solo se cargan si el usuario acepta cookies/terceros
+  const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  const applyConsent = (choice: string | null) => {
+    document.querySelectorAll<HTMLImageElement>('img[data-thumb]').forEach((img) => {
+      img.src = choice === 'accepted' ? img.dataset.thumb! : PIXEL;
+    });
+  };
+  let stored: string | null = null;
+  try { stored = localStorage.getItem('modo2_cookie_consent'); } catch { /* sin almacenamiento */ }
+  applyConsent(stored);
+  window.addEventListener('modo2:consent', (e) => applyConsent((e as CustomEvent<string>).detail));
+
   // Facade ligero: el iframe de youtube-nocookie solo se crea al pulsar play
   document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
     const link = box.querySelector<HTMLAnchorElement>('[data-yt-play]');

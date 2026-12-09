@@ -4,6 +4,7 @@ import CifrasPatrocinadoresFaq from '../components/CifrasPatrocinadoresFaq.astro
 import Airframe from '../components/Airframe.astro';
 import CalendarioActividades from '../components/CalendarioActividades.astro';
 import TransparenciaInscripcion from '../components/TransparenciaInscripcion.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 ---
 <html lang="es" class="scroll-smooth">
 <head>
@@ -88,7 +89,7 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
         <footer class="bg-[#0B0C0F] border-t border-[#26282E] text-gray-400 py-12 px-4 text-sm">
             <div class="max-w-7xl mx-auto space-y-8">
                 <!-- Información Legal y Transparencia -->
-                <div data-nosnippet class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 text-xs font-mono pb-8 border-b border-[#26282E]">
+                <div id="footer-legal" data-nosnippet class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 text-xs font-mono pb-8 border-b border-[#26282E]">
                     <div class="space-y-1 text-left">
                         <p class="text-[#f5d033] font-bold uppercase tracking-widest mb-2">INFORMACIÓN LEGAL Y TRANSPARENCIA</p>
                         <p class="text-white"><strong>MODO 2</strong> · NIF: G26829788</p>
@@ -106,7 +107,7 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
                     <div class="space-x-4">
                         <a href="#" class="hover:text-[#f5d033]">Aviso Legal</a>
                         <a href="#" class="hover:text-[#f5d033]">Privacidad RGPD</a>
-                        <a href="#" class="hover:text-[#f5d033]">Cookies</a>
+                        <a href="#" data-cookie-settings class="hover:text-[#f5d033]">Cookies</a>
                     </div>
                 </div>
 
@@ -118,6 +119,7 @@ import TransparenciaInscripcion from '../components/TransparenciaInscripcion.ast
         </footer>
     </main>
   </div>
+  <CookieBanner />
   <script>
     const videos = ['/media/sede00-clip-4.mp4', '/media/clip-2.mp4', '/media/clip-3.mp4', '/media/sede-00-clip-3.mp4', '/media/sede-00-clip-4.mp4', '/media/sede00-clip-5.mp4'];
     let currentVideo = 0;
