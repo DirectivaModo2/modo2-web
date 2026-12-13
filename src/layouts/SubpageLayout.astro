@@ -1,0 +1,101 @@
+---
+import CookieBanner from '../components/CookieBanner.astro';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // p. ej. "/el-parque/"
+  image?: string; // ruta en /public, p. ej. "/media/zona-vuelo.jpeg"
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+// Imagen por defecto para compartir: foto real de la zona de vuelo (1599x899, JPEG).
+const {
+  title,
+  description,
+  path,
+  image = '/media/zona-vuelo.jpeg',
+  imageAlt = 'Estructura de vuelo FPV de gran formato en el parque para drones de MODO 2, Zaragoza',
+  imageWidth = 1599,
+  imageHeight = 899
+} = Astro.props;
+const url = `https://modo2.es${path}`;
+const imageUrl = `https://modo2.es${image}`;
+const imageType = /\.png$/i.test(image) ? 'image/png' : 'image/jpeg';
+---
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:type" content={imageType} />
+  <meta property="og:image:width" content={String(imageWidth)} />
+  <meta property="og:image:height" content={String(imageHeight)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="MODO 2" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={imageUrl} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <link rel="icon" href="/logo-m2.png" />
+  <style is:global>
+    @tailwind base; @tailwind components; @tailwind utilities;
+    body { background-color: #090A0D; color: #D1D5DB; font-family: 'Space Grotesk', sans-serif; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+  </style>
+</head>
+<body class="text-[#D1D5DB]">
+  <header class="bg-[#0B0C0F] border-b border-[#26282E]">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3" aria-label="MODO 2 — Portada">
+        <img src="/logo-m2.png" alt="Logo MODO 2" class="h-12" />
+        <span class="font-mono text-xs uppercase tracking-widest text-gray-400 hidden sm:inline">MODO 2 · Zaragoza, Aragón</span>
+      </a>
+      <a href="/" class="font-mono text-xs uppercase tracking-widest text-[#f5d033] hover:underline">← Volver a la portada</a>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+
+    <section class="max-w-7xl mx-auto pb-16 px-4">
+      <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg">
+        <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-2">OSD // EN CONSTRUCCIÓN</p>
+        <p class="text-sm text-gray-400">Esta sección se irá ampliando con más información. Mientras tanto, puedes consultar el resumen en la portada o escribirnos desde el formulario.</p>
+        <a href="/#inscripcion" class="inline-block mt-4 text-[#f5d033] font-semibold hover:underline">Pre-reserva gratis y sin compromiso, o escríbenos →</a>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 pb-16">
+      <a href="/" class="inline-block border border-[#f5d033] text-[#f5d033] font-mono text-xs uppercase tracking-widest px-4 py-3 rounded hover:bg-[#f5d033] hover:text-[#090A0D] transition-colors">← Volver a la portada</a>
+    </div>
+  </main>
+
+  <footer class="bg-[#0B0C0F] border-t border-[#26282E] text-gray-400 py-8 px-4 text-xs font-mono">
+    <div data-nosnippet class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-2">
+      <p>MODO 2 · Zaragoza, Aragón</p>
+      <p>Registro General de Asociaciones de Aragón Nº 01-Z-7279-2026</p>
+      <div class="space-x-4">
+        <a href="/aviso-legal/" class="hover:text-[#f5d033]">Aviso Legal</a>
+        <a href="/privacidad/" class="hover:text-[#f5d033]">Privacidad RGPD</a>
+        <a href="/cookies/" class="hover:text-[#f5d033]">Cookies</a>
+      </div>
+    </div>
+  </footer>
+  <CookieBanner />
+</body>
+</html>
