@@ -13,6 +13,7 @@ interface Props {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  hideOsdBlock?: boolean; // true solo en páginas con contenido propio completo
 }
 // Imagen por defecto para compartir: foto real de la zona de vuelo (1599x899, JPEG).
 const {
@@ -22,7 +23,8 @@ const {
   image = '/media/zona-vuelo.jpeg',
   imageAlt = 'Estructura de vuelo FPV de gran formato en el parque para drones de MODO 2, Zaragoza',
   imageWidth = 1599,
-  imageHeight = 899
+  imageHeight = 899,
+  hideOsdBlock = false
 } = Astro.props;
 const url = `https://modo2.es${path}`;
 const imageUrl = `https://modo2.es${image}`;
@@ -72,13 +74,15 @@ const imageType = /\.png$/i.test(image) ? 'image/png' : 'image/jpeg';
   <main>
     <slot />
 
-    <section class="max-w-7xl mx-auto pb-16 px-4">
-      <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg">
-        <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-2">OSD // EN CONSTRUCCIÓN</p>
-        <p class="text-sm text-gray-400">Esta sección se irá ampliando con más información. Mientras tanto, puedes consultar el resumen en la portada o escribirnos desde el formulario.</p>
-        <a href="/#inscripcion" class="inline-block mt-4 text-[#f5d033] font-semibold hover:underline">Pre-reserva gratis y sin compromiso, o escríbenos →</a>
-      </div>
-    </section>
+    {!hideOsdBlock && (
+      <section class="max-w-7xl mx-auto pb-16 px-4">
+        <div class="border border-[#26282E] bg-[#12141A] p-6 rounded-lg">
+          <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-2">OSD // EN CONSTRUCCIÓN</p>
+          <p class="text-sm text-gray-400">Esta sección se irá ampliando con más información. Mientras tanto, puedes consultar el resumen en la portada o escribirnos desde el formulario.</p>
+          <a href="/#inscripcion" class="inline-block mt-4 text-[#f5d033] font-semibold hover:underline">Pre-reserva gratis y sin compromiso, o escríbenos →</a>
+        </div>
+      </section>
+    )}
 
     <div class="max-w-7xl mx-auto px-4 pb-16">
       <a href="/" class="inline-block border border-[#f5d033] text-[#f5d033] font-mono text-xs uppercase tracking-widest px-4 py-3 rounded hover:bg-[#f5d033] hover:text-[#090A0D] transition-colors">← Volver a la portada</a>
