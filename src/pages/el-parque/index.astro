@@ -47,9 +47,70 @@ const ZONAS = [
 ];
 
 const GALERIA = [
-  { titulo: 'PRÓXIMAMENTE', nota: 'vuelos, la Junta en el parque' },
-  { titulo: 'SPOTS', nota: 'quedadas por Aragón' },
-  { titulo: 'TINY 2025', nota: 'evento de presentación' },
+  {
+    titulo: 'PRÓXIMAMENTE',
+    nota: 'vuelos, la Junta en el parque',
+    fotos: [
+      { archivo: '/media/proximamente/proximamente-estructura-01.webp', alt: 'Estructura de vuelo vista en una jornada de la Junta en el parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-estructura-02.webp', alt: 'Otra vista de una estructura del parque para drones durante una jornada de la Junta' },
+      { archivo: '/media/proximamente/proximamente-estructura-03.webp', alt: 'Detalle de una estructura del parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-paisaje-01.webp', alt: 'Paisaje de Aragón visto desde el parque para drones durante un vuelo de la Junta' },
+      { archivo: '/media/proximamente/proximamente-paisaje-02.webp', alt: 'Vista del entorno del parque para drones en una jornada de vuelo' },
+      { archivo: '/media/proximamente/proximamente-ambiente-01.webp', alt: 'Ambiente de una jornada de vuelo de la Junta en el parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-ambiente-02.webp', alt: 'Otro momento del ambiente de una jornada de la Junta en el parque' },
+    ],
+    clips: [
+      { archivo: '/media/proximamente/proximamente-vuelo-01.mp4', poster: '/media/proximamente/proximamente-vuelo-01-poster.webp', alt: 'Vídeo de un vuelo FPV sobrevolando una estructura del parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-ambiente-01.mp4', poster: '/media/proximamente/proximamente-ambiente-01-poster.webp', alt: 'Vídeo del ambiente de una jornada de vuelo de la Junta en el parque' },
+      { archivo: '/media/proximamente/proximamente-ambiente-02.mp4', poster: '/media/proximamente/proximamente-ambiente-02-poster.webp', alt: 'Vídeo de otro momento de la jornada de vuelo de la Junta' },
+      { archivo: '/media/proximamente/proximamente-paisaje-01.mp4', poster: '/media/proximamente/proximamente-paisaje-01-poster.webp', alt: 'Vídeo del paisaje de Aragón grabado durante una jornada de vuelo' },
+    ],
+  },
+  {
+    titulo: 'SPOTS',
+    nota: 'quedadas por Aragón',
+    fotos: [
+      { archivo: '/media/spots/spots-estructura-01.webp', alt: 'Estructura visitada durante una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-estructura-02.webp', alt: 'Otra estructura explorada en una quedada FPV por Aragón' },
+      { archivo: '/media/spots/spots-estructura-03.webp', alt: 'Detalle de una estructura en una ruta de vuelo FPV por Aragón' },
+      { archivo: '/media/spots/spots-paisaje-01.webp', alt: 'Paisaje de Aragón durante una quedada de vuelo FPV' },
+      { archivo: '/media/spots/spots-paisaje-02.webp', alt: 'Vista del entorno en una quedada FPV por Aragón' },
+      { archivo: '/media/spots/spots-paisaje-03.webp', alt: 'Otro paisaje recorrido en una quedada de pilotos FPV' },
+      { archivo: '/media/spots/spots-ambiente-01.webp', alt: 'Ambiente de una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-02.webp', alt: 'Equipo FPV durante una quedada por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-03.webp', alt: 'Mando y gafas FPV en una quedada por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-04.webp', alt: 'Momento de una quedada de pilotos FPV entre arbolado' },
+      { archivo: '/media/spots/spots-ambiente-05.webp', alt: 'Piloto FPV en camino durante una quedada por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-06.webp', alt: 'Otro momento de la quedada FPV entre arbolado' },
+    ],
+    clips: [
+      { archivo: '/media/spots/spots-estructura-01.mp4', poster: '/media/spots/spots-estructura-01-poster.webp', alt: 'Vídeo de una estructura explorada en una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-01.mp4', poster: '/media/spots/spots-ambiente-01-poster.webp', alt: 'Vídeo del ambiente de una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-02.mp4', poster: '/media/spots/spots-ambiente-02-poster.webp', alt: 'Vídeo de un dron en vuelo durante una quedada FPV' },
+      { archivo: '/media/spots/spots-ambiente-03.mp4', poster: '/media/spots/spots-ambiente-03-poster.webp', alt: 'Vídeo de un dron en primer plano durante una quedada FPV' },
+      { archivo: '/media/spots/spots-paisaje-01.mp4', poster: '/media/spots/spots-paisaje-01-poster.webp', alt: 'Vídeo del paisaje de Aragón grabado durante una quedada FPV' },
+    ],
+  },
+  {
+    titulo: 'TINY 2025',
+    nota: 'evento de presentación',
+    fotos: [
+      { archivo: '/media/tiny-2025/tiny-2025-estructura-01.webp', alt: 'Estructura del parque para drones vista en el evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-estructura-02.webp', alt: 'Otra vista de la pista durante el evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-estructura-03.webp', alt: 'Pista del parque para drones despejada durante el evento Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-01.webp', alt: 'Ambiente con iluminación del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-02.webp', alt: 'Detalle de la decoración del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-03.webp', alt: 'Espacio del evento de presentación Tiny 2025 en el parque para drones' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-01.webp', alt: 'Paisaje al atardecer durante el evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-02.webp', alt: 'Otro paisaje al atardecer durante el evento Tiny 2025' },
+    ],
+    clips: [
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-01.mp4', poster: '/media/tiny-2025/tiny-2025-ambiente-01-poster.webp', alt: 'Vídeo del ambiente del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-02.mp4', poster: '/media/tiny-2025/tiny-2025-ambiente-02-poster.webp', alt: 'Vídeo de la iluminación del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-01.mp4', poster: '/media/tiny-2025/tiny-2025-paisaje-01-poster.webp', alt: 'Vídeo del paisaje al atardecer durante el evento Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-02.mp4', poster: '/media/tiny-2025/tiny-2025-paisaje-02-poster.webp', alt: 'Vídeo de otro paisaje al atardecer durante el evento Tiny 2025' },
+    ],
+  },
 ];
 ---
 <SubpageLayout
@@ -151,15 +212,78 @@ const GALERIA = [
       <p class="text-xs text-gray-500 font-mono mb-6">
         <a href="https://www.instagram.com/asociacion.modo2" target="_blank" rel="noopener" class="hover:underline">@asociacion.modo2</a>
       </p>
-      <div class="grid sm:grid-cols-3 gap-4">
+      <div class="space-y-8">
         {GALERIA.map((item) => (
-          <div class="border border-dashed border-[#26282E] bg-[#12141A] rounded-lg aspect-video flex flex-col items-center justify-center text-center p-4">
-            <span class="font-mono text-xs uppercase tracking-widest text-[#f5d033]">{item.titulo}</span>
-            <span class="text-xs text-gray-500 mt-1">{item.nota}</span>
+          <div>
+            <div class="flex items-baseline gap-2 mb-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-[#f5d033]">{item.titulo}</span>
+              <span class="text-xs text-gray-500">{item.nota}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {item.fotos.map((foto) => (
+                <img
+                  src={foto.archivo}
+                  alt={foto.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width="400"
+                  height="400"
+                  class="w-full aspect-square object-cover rounded border border-[#26282E] bg-[#12141A]"
+                />
+              ))}
+              {item.clips.map((clip) => (
+                <video
+                  class="w-full aspect-square object-cover rounded border border-[#26282E] bg-[#12141A] cursor-pointer"
+                  poster={clip.poster}
+                  data-src={clip.archivo}
+                  aria-label={clip.alt}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-lazy-clip
+                ></video>
+              ))}
+            </div>
           </div>
         ))}
       </div>
-      <p class="text-xs text-gray-600 mt-3">Imágenes y vídeos llegan en cuanto estén listos. Personas, solo con su permiso.</p>
+      <p class="text-xs text-gray-600 mt-3">Los vídeos se cargan al entrar en pantalla o al pulsarlos, para no disparar el peso de la página. Personas, solo con su permiso.</p>
+
+      <script>
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function cargaClip(video: HTMLVideoElement) {
+          if (!video.src && video.dataset.src) {
+            video.src = video.dataset.src;
+            video.load();
+          }
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const video = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) {
+                cargaClip(video);
+                if (!reduceMotion) video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            }
+          },
+          { rootMargin: '200px', threshold: 0.35 }
+        );
+
+        document.querySelectorAll<HTMLVideoElement>('[data-lazy-clip]').forEach((video) => {
+          observer.observe(video);
+          video.addEventListener('click', () => {
+            cargaClip(video);
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+          });
+        });
+      </script>
 
       <a
         href="/#inscripcion"
