@@ -48,7 +48,7 @@ export const siteConfig = {
       { src: "/media/galeria-09.jpeg", alt: "Preparación de drones FPV en pista" },
       { src: "/media/galeria-04.jpeg", alt: "Detalle técnico de equipo y vuelo" },
       { src: "/media/galeria-01.jpeg", alt: "Actividad aérea en Aragón" },
-      { src: "/media/galeria-07.jpeg", alt: "Entorno natural del parque de drones" },
+      { src: "/media/galeria-07.jpeg", alt: "Entorno natural del parque para drones" },
       { src: "/media/galeria-03.jpg", alt: "Pilotos MODO 2 en acción" },
       { src: "/media/galeria-08.jpeg", alt: "Estructuras y circuito del campo" },
       { src: "/media/galeria-05.jpeg", alt: "Sesión de pruebas y ajustes FPV" }

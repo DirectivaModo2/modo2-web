@@ -2,47 +2,114 @@
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 ---
 <SubpageLayout
-  title="Patrocinadores — Colabora con MODO 2 | Drones y FPV en Zaragoza, Aragón"
-  description="Patrocinadores y colaboradores de MODO 2, comunidad de drones y FPV en Zaragoza, Aragón: beneficios para empresas, tiendas y entidades del sector UAS."
+  title="Patrocinadores y colaboradores — MODO 2"
+  description="Patrocinadores y colaboradores de MODO 2: parque para drones nuevo, comunidad que graba todo lo que vuela y asociación sin ánimo de lucro con cuentas claras."
   path="/patrocinadores/"
+  image="/media/patrocinio-visibilidad.webp"
+  imageAlt="Soporte de patrocinador desplegado en una jornada de vuelo de MODO 2"
+  imageWidth={1600}
+  hideOsdBlock={true}
 >
-<section class="max-w-7xl mx-auto py-16 px-4">
-  <div class="border-l-4 border-[#f5d033] pl-6 py-2 mb-4">
-    <h1 class="text-3xl font-bold">Patrocinadores y Colaboradores</h1>
+  <div class="max-w-5xl mx-auto px-4 pt-12 pb-16">
+    <div class="border-l-4 border-[#f5d033] pl-6 py-2 mb-10">
+      <h1 class="text-4xl font-bold text-white">PATROCINADORES Y COLABORADORES</h1>
+      <p class="mt-3 text-lg text-gray-300 max-w-3xl">
+        Parque para drones nuevo, comunidad que graba todo lo que vuela y asociación sin ánimo de lucro con cuentas claras. Si tu marca vive de pilotos, aquí es donde están.
+      </p>
+    </div>
+
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">QUÉ ES EL IMPULSO FUNDADOR</h2>
+      <p class="text-gray-300 leading-relaxed">
+        MODO 2 arranca sin colchón. El Impulso Fundador es empujón inicial: 32 Socios Fundadores y marcas que se suman al principio dan a asociación lo necesario para echar a andar: primeras actividades, sorteos, premios, talleres y material para comunidad. Todo lo que entra se reinvierte en proyecto, sin ánimo de lucro.
+      </p>
+      <p class="text-gray-300 leading-relaxed mt-4">
+        A cambio, marcas del Impulso Fundador figuran como que estuvieron desde día cero.
+      </p>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-6">QUÉ PUEDE HACER TU MARCA</h2>
+      <div class="overflow-x-auto border border-[#26282E] rounded-lg">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-[#12141A] font-mono text-xs uppercase tracking-widest text-gray-400">
+            <tr>
+              <th class="px-4 py-3 border-b border-[#26282E]">Nivel</th>
+              <th class="px-4 py-3 border-b border-[#26282E]">Para quién</th>
+              <th class="px-4 py-3 border-b border-[#26282E]">Qué incluye</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300">
+            <tr class="border-b border-[#26282E]">
+              <td class="px-4 py-4 font-semibold text-white align-top">Patrocinador del Impulso Fundador</td>
+              <td class="px-4 py-4 align-top">Marcas que quieren estar desde día cero</td>
+              <td class="px-4 py-4 align-top">Presencia como patrocinador del arranque, menciones en vídeo y redes, soporte desmontable en jornadas</td>
+            </tr>
+            <tr class="border-b border-[#26282E]">
+              <td class="px-4 py-4 font-semibold text-white align-top">Partner Oficial / Colaborador</td>
+              <td class="px-4 py-4 align-top">Marcas del sector y comercio local</td>
+              <td class="px-4 py-4 align-top">Visibilidad en jornadas y contenidos, demos y talleres conjuntos</td>
+            </tr>
+            <tr class="border-b border-[#26282E]">
+              <td class="px-4 py-4 font-semibold text-white align-top">Partner técnico en especie</td>
+              <td class="px-4 py-4 align-top">Fabricantes y tiendas</td>
+              <td class="px-4 py-4 align-top">Material para sorteos, premios y demos a cambio de visibilidad equivalente</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-4 font-semibold text-white align-top">Eventos y copas</td>
+              <td class="px-4 py-4 align-top">Cualquier marca</td>
+              <td class="px-4 py-4 align-top">Título de evento, presencia en pista o premios en especie</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-gray-500 font-mono mt-3">
+        Importes sin IVA. Condiciones, soportes y cuotas: dossier bajo petición.
+      </p>
+    </section>
+
+    <section class="mb-14 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-2xl font-bold text-[#f5d033] mb-4">CÓMO FUNCIONA LA VISIBILIDAD</h2>
+        <ul class="space-y-3 text-gray-300 text-sm leading-relaxed list-disc list-inside">
+          <li>Soportes físicos desmontables en jornadas SEDE 00 (lonas, banderolas). Nada fijo sin autorización expresa.</li>
+          <li>Contenido real: pilotos graban y etiquetan; MODO 2 lo reparte desde sus canales.</li>
+          <li>Eventos: copas amistosas, demos y talleres con marca de protagonista.</li>
+        </ul>
+      </div>
+      <img
+        src="/media/patrocinio-eventos.webp"
+        alt="Marca patrocinadora visible durante un evento de vuelo FPV de MODO 2"
+        loading="lazy"
+        decoding="async"
+        width="1600"
+        height="900"
+        class="rounded-lg border border-[#26282E] w-full h-auto object-cover"
+      />
+    </section>
+
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">LO QUE NO HACEMOS</h2>
+      <ul class="space-y-2 text-gray-300 text-sm leading-relaxed list-disc list-inside">
+        <li>No prometemos cifras de asistencia ni de alcance: reportamos lo medido.</li>
+        <li>Datos de comunidad solo agregados y anónimos (RGPD).</li>
+        <li>Lo pactado, por escrito antes de pagar.</li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">CÓMO EMPEZAR</h2>
+      <ol class="space-y-2 text-gray-300 text-sm leading-relaxed list-decimal list-inside">
+        <li>Escríbenos (formulario o <a href="mailto:contacto@modo2.es" class="text-[#f5d033] hover:underline">contacto@modo2.es</a>).</li>
+        <li>Te enviamos dossier con niveles y soportes.</li>
+        <li>Acordamos por escrito qué recibe tu marca y cuándo.</li>
+      </ol>
+      <a
+        href="/#inscripcion"
+        class="inline-block mt-8 bg-[#f5d033] text-[#090A0D] font-bold px-6 py-3 rounded hover:bg-white transition-colors"
+      >
+        Quiero dossier de patrocinio →
+      </a>
+    </section>
   </div>
-  <p class="mb-8 text-gray-400">Si aún no tienes claro por qué sumar tu marca al proyecto, aquí tienes cuatro razones de peso:</p>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col justify-between">
-        <div>
-            <div class="aspect-video w-full overflow-hidden rounded border border-[#26282E] mb-3">
-                <img src="/media/patrocinio-visibilidad.jpeg" alt="Visibilidad presencial" class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition duration-500">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-1">1. Visibilidad presencial y audiovisual</h3>
-            <p class="text-sm">Posibilidad de visibilidad física desmontable en jornadas SEDE 00 (lonas, banderolas, soportes), menciones en vídeos/fotos y otras acciones que diseñemos juntos.</p>
-        </div>
-    </div>
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col justify-between">
-        <div>
-            <h3 class="font-bold text-[#f5d033] mb-1">2. Escaparate digital</h3>
-            <p class="text-sm">Los pilotos graban sus sesiones, vuelos y material audiovisual en la instalación, lo suben a sus redes sociales etiquetando a MODO 2 y la asociación lo vuelve a compartir desde sus canales oficiales, convirtiendo cada jornada en un efecto multiplicador orgánico y continuo de visibilidad para las marcas colaboradoras.</p>
-        </div>
-    </div>
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col justify-between">
-        <div>
-            <div class="aspect-video w-full overflow-hidden rounded border border-[#26282E] mb-3">
-                <img src="/media/patrocinio-eventos.jpg" alt="Eventos y talleres" class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition duration-500">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-1">3. Eventos, copas, demos y talleres</h3>
-            <p class="text-sm">Te ayudamos a organizar y dar difusión a copas, concursos, demostraciones de equipo o talleres. ¿Tienes otra propuesta? Hablemos.</p>
-        </div>
-    </div>
-    <div class="p-4 border border-[#26282E] rounded bg-[#12141A] flex flex-col justify-between">
-        <div>
-            <h3 class="font-bold text-[#f5d033] mb-1">4. Conexión real con la comunidad</h3>
-            <p class="text-sm">Acercamiento a comunidad en constante crecimiento con acceso a informes periódicos y estadísticas agregadas (a nivel macro sobre tendencias de uso y necesidades del sector, y a nivel micro sobre demanda real de equipamiento y problemas habituales de los pilotos), siempre bajo estricto anonimato y cumplimiento del RGPD.</p>
-        </div>
-    </div>
-  </div>
-  <a href="/#inscripcion" class="inline-block bg-[#f5d033] text-black font-bold px-6 py-3 rounded">Solicitar Información Patrocinio</a>
-</section>
 </SubpageLayout>

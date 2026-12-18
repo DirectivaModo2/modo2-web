@@ -5,6 +5,8 @@ interface Env {
   BREVO_API_KEY?: string;
   PUZLE_SECRET?: string; // opcional: si no existe, el puzle se firma con BREVO_API_KEY
   GOOGLE_SHEETS_WEBHOOK_URL?: string; // URL de la aplicación web de Google Apps Script (opcional)
+  SUPABASE_URL?: string; // proyecto de la app (opcional: sin él no se guardan preinscritos)
+  SUPABASE_SERVICE_ROLE_KEY?: string; // secreto de Cloudflare Pages; nunca en el repositorio
 }
 
 // Evita que Google Sheets interprete como fórmula un texto que empiece por = + - @
@@ -213,6 +215,28 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       if (!r.ok) console.error(`solicitud: Google Sheets respondió ${r.status}`);
     } catch (error) {
       console.error('solicitud: no se pudo guardar en Google Sheets', error);
+    }
+  }
+
+  // 0b. Lista de preinscritos de la app (Supabase). Solo socio y visitante; mejor esfuerzo: un fallo aquí
+  //     no bloquea el envío (los datos ya van en el aviso a Directiva y, si está configurada, en la hoja).
+  //     Sin SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY no se hace nada. Duplicado (email + tipo) = se ignora.
+  if ((tipo === 'socio' || tipo === 'visitante') && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const r = await fetch(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/prereservas?on_conflict=email,tipo`, {
+        method: 'POST',
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=ignore-duplicates,return=minimal'
+        },
+        body: JSON.stringify({ nombre, email, telefono: telefono || null, tipo }),
+        signal: AbortSignal.timeout(6000)
+      });
+      if (!r.ok) console.error(`solicitud: preinscrito no guardado en Supabase (${r.status})`);
+    } catch (error) {
+      console.error('solicitud: no se pudo guardar el preinscrito en Supabase', error);
     }
   }
 

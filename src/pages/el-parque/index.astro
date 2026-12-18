@@ -1,89 +1,296 @@
 ---
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
-import { siteConfig } from '../../config/site';
+
+const ZONAS = [
+  {
+    nombre: 'Home / Zona pilotos',
+    linea: 'Cenador vallado con mesa de picnic: tu base en tierra antes y después de volar.',
+    img: '/media/zona-pilotos-home.webp',
+    alt: 'Zona de pilotos (Home) con cenador vallado y mesa de picnic en el parque para drones de MODO 2',
+  },
+  {
+    nombre: 'STOP (despegue y aterrizaje)',
+    linea: 'Estructura con red de detención: aquí, y solo aquí, se despega y se aterriza.',
+    img: '/media/zona-despegue-stop.webp',
+    alt: 'Zona STOP de despegue y aterrizaje señalizada en el parque para drones de MODO 2',
+  },
+  {
+    nombre: 'La Salsa del Parque',
+    linea: '8 estructuras de gran formato para freestyle, racing y cinewhoop.',
+    img: '/media/zona-vuelo.webp',
+    alt: 'La Salsa del Parque: estructuras de vuelo de gran formato en el parque para drones de MODO 2',
+  },
+  {
+    nombre: 'Contención',
+    linea: 'Franja que separa la zona de vuelo del resto del recinto, por seguridad.',
+    img: '/media/zona-seguridad.webp',
+    alt: 'Zona de contención entre la pista de vuelo y el resto del parque para drones de MODO 2',
+  },
+  {
+    nombre: 'Espectadores',
+    linea: 'Zona delimitada para ver volar sin pisar la pista.',
+    img: '/media/zona-espectadores.webp',
+    alt: 'Zona de espectadores delimitada en el parque para drones de MODO 2',
+  },
+  {
+    nombre: 'Parking',
+    linea: 'Zona asfaltada junto al recinto, separada de pista y espectadores.',
+    img: '/media/parking-asfaltado.webp',
+    alt: 'Zona de parking asfaltado junto al parque para drones de MODO 2',
+  },
+  {
+    nombre: 'Restaurante y baños',
+    linea: 'Restaurante, cafetería y baños a pocos metros, a 45 min de Zaragoza.',
+    img: '/media/santuario-restaurante.webp',
+    alt: 'Restaurante y baños cercanos al parque para drones de MODO 2',
+  },
+];
+
+const GALERIA = [
+  {
+    titulo: 'PRÓXIMAMENTE',
+    nota: 'vuelos, la Junta en el parque',
+    fotos: [
+      { archivo: '/media/proximamente/proximamente-estructura-01.webp', alt: 'Estructura de vuelo vista en una jornada de la Junta en el parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-estructura-02.webp', alt: 'Otra vista de una estructura del parque para drones durante una jornada de la Junta' },
+      { archivo: '/media/proximamente/proximamente-estructura-03.webp', alt: 'Detalle de una estructura del parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-paisaje-01.webp', alt: 'Paisaje de Aragón visto desde el parque para drones durante un vuelo de la Junta' },
+      { archivo: '/media/proximamente/proximamente-paisaje-02.webp', alt: 'Vista del entorno del parque para drones en una jornada de vuelo' },
+      { archivo: '/media/proximamente/proximamente-ambiente-01.webp', alt: 'Ambiente de una jornada de vuelo de la Junta en el parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-ambiente-02.webp', alt: 'Otro momento del ambiente de una jornada de la Junta en el parque' },
+    ],
+    clips: [
+      { archivo: '/media/proximamente/proximamente-vuelo-01.mp4', poster: '/media/proximamente/proximamente-vuelo-01-poster.webp', alt: 'Vídeo de un vuelo FPV sobrevolando una estructura del parque para drones de MODO 2' },
+      { archivo: '/media/proximamente/proximamente-ambiente-01.mp4', poster: '/media/proximamente/proximamente-ambiente-01-poster.webp', alt: 'Vídeo del ambiente de una jornada de vuelo de la Junta en el parque' },
+      { archivo: '/media/proximamente/proximamente-ambiente-02.mp4', poster: '/media/proximamente/proximamente-ambiente-02-poster.webp', alt: 'Vídeo de otro momento de la jornada de vuelo de la Junta' },
+      { archivo: '/media/proximamente/proximamente-paisaje-01.mp4', poster: '/media/proximamente/proximamente-paisaje-01-poster.webp', alt: 'Vídeo del paisaje de Aragón grabado durante una jornada de vuelo' },
+    ],
+  },
+  {
+    titulo: 'SPOTS',
+    nota: 'quedadas por Aragón',
+    fotos: [
+      { archivo: '/media/spots/spots-estructura-01.webp', alt: 'Estructura visitada durante una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-estructura-02.webp', alt: 'Otra estructura explorada en una quedada FPV por Aragón' },
+      { archivo: '/media/spots/spots-estructura-03.webp', alt: 'Detalle de una estructura en una ruta de vuelo FPV por Aragón' },
+      { archivo: '/media/spots/spots-paisaje-01.webp', alt: 'Paisaje de Aragón durante una quedada de vuelo FPV' },
+      { archivo: '/media/spots/spots-paisaje-02.webp', alt: 'Vista del entorno en una quedada FPV por Aragón' },
+      { archivo: '/media/spots/spots-paisaje-03.webp', alt: 'Otro paisaje recorrido en una quedada de pilotos FPV' },
+      { archivo: '/media/spots/spots-ambiente-01.webp', alt: 'Ambiente de una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-02.webp', alt: 'Equipo FPV durante una quedada por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-03.webp', alt: 'Mando y gafas FPV en una quedada por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-04.webp', alt: 'Momento de una quedada de pilotos FPV entre arbolado' },
+      { archivo: '/media/spots/spots-ambiente-05.webp', alt: 'Piloto FPV en camino durante una quedada por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-06.webp', alt: 'Otro momento de la quedada FPV entre arbolado' },
+    ],
+    clips: [
+      { archivo: '/media/spots/spots-estructura-01.mp4', poster: '/media/spots/spots-estructura-01-poster.webp', alt: 'Vídeo de una estructura explorada en una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-01.mp4', poster: '/media/spots/spots-ambiente-01-poster.webp', alt: 'Vídeo del ambiente de una quedada de pilotos FPV por Aragón' },
+      { archivo: '/media/spots/spots-ambiente-02.mp4', poster: '/media/spots/spots-ambiente-02-poster.webp', alt: 'Vídeo de un dron en vuelo durante una quedada FPV' },
+      { archivo: '/media/spots/spots-ambiente-03.mp4', poster: '/media/spots/spots-ambiente-03-poster.webp', alt: 'Vídeo de un dron en primer plano durante una quedada FPV' },
+      { archivo: '/media/spots/spots-paisaje-01.mp4', poster: '/media/spots/spots-paisaje-01-poster.webp', alt: 'Vídeo del paisaje de Aragón grabado durante una quedada FPV' },
+    ],
+  },
+  {
+    titulo: 'TINY 2025',
+    nota: 'evento de presentación',
+    fotos: [
+      { archivo: '/media/tiny-2025/tiny-2025-estructura-01.webp', alt: 'Estructura del parque para drones vista en el evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-estructura-02.webp', alt: 'Otra vista de la pista durante el evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-estructura-03.webp', alt: 'Pista del parque para drones despejada durante el evento Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-01.webp', alt: 'Ambiente con iluminación del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-02.webp', alt: 'Detalle de la decoración del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-03.webp', alt: 'Espacio del evento de presentación Tiny 2025 en el parque para drones' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-01.webp', alt: 'Paisaje al atardecer durante el evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-02.webp', alt: 'Otro paisaje al atardecer durante el evento Tiny 2025' },
+    ],
+    clips: [
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-01.mp4', poster: '/media/tiny-2025/tiny-2025-ambiente-01-poster.webp', alt: 'Vídeo del ambiente del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-ambiente-02.mp4', poster: '/media/tiny-2025/tiny-2025-ambiente-02-poster.webp', alt: 'Vídeo de la iluminación del evento de presentación Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-01.mp4', poster: '/media/tiny-2025/tiny-2025-paisaje-01-poster.webp', alt: 'Vídeo del paisaje al atardecer durante el evento Tiny 2025' },
+      { archivo: '/media/tiny-2025/tiny-2025-paisaje-02.mp4', poster: '/media/tiny-2025/tiny-2025-paisaje-02-poster.webp', alt: 'Vídeo de otro paisaje al atardecer durante el evento Tiny 2025' },
+    ],
+  },
+];
 ---
 <SubpageLayout
-  title="El Parque — Parque para Drones de MODO 2 en Zaragoza, Aragón | Zonas y normas"
-  description="El Parque de MODO 2 en Zaragoza, Aragón: zonas de pilotos, despegue y aterrizaje, vuelo, seguridad, espectadores y parking para volar drones y FPV."
+  title="El parque — MODO 2"
+  description="El parque para drones de MODO 2, a 45 min de Zaragoza: zonas, normas de seguridad y cómo funciona una jornada de vuelo."
   path="/el-parque/"
+  image="/media/zona-vuelo.webp"
+  imageAlt="Estructura de vuelo FPV de gran formato en el parque para drones de MODO 2, a 45 min de Zaragoza"
+  imageWidth={1600}
+  hideOsdBlock={true}
 >
-<section class="max-w-7xl mx-auto py-16 px-4">
-    <div class="border-l-4 border-[#f5d033] pl-6 py-2 mb-8">
-      <h1 class="text-4xl font-bold">EL PARQUE</h1>
-    </div>
-    <p class="mb-8 text-lg">Es importante distinguir entre el <strong>"Parque para drones"</strong> (la instalación municipal en Aragón, próxima apertura: fecha en confirmación con el Ayuntamiento) y la <strong>"SEDE 00"</strong> (cuando <strong>MODO 2</strong> está presencialmente gestionando y dinamizando el parque). El parque está a <strong>45 minutos en coche desde el centro de Zaragoza</strong>.</p>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
-              <img src={siteConfig.media.zonasParque.pilotos} alt="Zona Pilotos / Boxes HOME" class="w-full h-full object-cover object-center">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-2">1. Zona Pilotos / Boxes ("HOME")</h3>
-            <p class="text-sm">Cenador adaptado y vallado perimetralmente con mesa de picnic y bancos (capacidad para 8 personas o 4 con todo su equipo encima), más un área contigua con grava para ampliar espacio en actividades y descanso.</p>
-        </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
-              <img src={siteConfig.media.zonasParque.despegue} alt="Zona Despegue / Aterrizaje STOP" class="w-full h-full object-cover object-center">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-2">2. Zona Despegue / Aterrizaje ("STOP")</h3>
-            <p class="text-sm">Área designada equipada con la estructura de gran formato <strong>"STOP"</strong> con red de detención segura de drones y un cubo de contención de incendios.</p>
-        </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
-              <img src={siteConfig.media.zonasParque.vuelo} alt="Zona de Vuelo MODO 2" class="w-full h-full object-cover object-center">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-2">3. Zona de Vuelo ("La salsa del parque")</h3>
-            <p class="text-sm">Área delimitada entre la línea de seguridad y el perímetro del terreno con <strong>8 estructuras de gran formato</strong> de diferentes formas y tamaños.</p>
-        </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
-              <img src={siteConfig.media.zonasParque.seguridad} alt="Zona de Seguridad / Contención" class="w-full h-full object-cover object-center">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-2">4. Zona de Seguridad / Contención</h3>
-            <p class="text-sm">Franja separada por una línea de grava para evitar el sobrevuelo a baja altura de drones superiores a C0 (>250 g).</p>
-        </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
-              <img src={siteConfig.media.zonasParque.espectadores} alt="Zona Espectadores" class="w-full h-full object-cover object-center">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-2">5. Zona Espectadores</h3>
-            <p class="text-sm">Protegida por una <strong>talanquera perimetral de madera</strong> separada <strong>3 metros de los caminos</strong> para que los espectadores estén cómodos y seguros frente al paso de vehículos y sin intrusiones en pista.</p>
-        </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] flex flex-col">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E] mb-4">
-              <img src={siteConfig.media.zonasParque.parking} alt="Parking Asfaltado" class="w-full h-full object-cover object-center">
-            </div>
-            <h3 class="font-bold text-[#f5d033] mb-2">6. Parking Asfaltado</h3>
-            <p class="text-sm">Amplia zona asfaltada junto al recinto (<em>prohibido aparcar en la zona de espectadores; MODO 2 no se hace responsable de daños en vehículos mal estacionados</em>).</p>
-        </div>
-        <div class="p-6 border border-[#26282E] rounded bg-[#12141A] lg:col-span-3 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-            <div class="aspect-video overflow-hidden rounded border border-[#26282E]">
-              <img src={siteConfig.media.zonasParque.santuario} alt="Santuario: Restaurante, Baños y Política Cero Residuos" class="w-full h-full object-cover object-center">
-            </div>
-            <div class="lg:col-span-2">
-              <h3 class="font-bold text-[#f5d033] mb-2">7. Restaurante, Baños y Política Cero Residuos / LiPos</h3>
-              <p class="text-sm mb-2">A escasos metros del parking hay <strong>restaurante/cafetería con baños</strong> (Martes a viernes: 9:00–14:00 · Sábados y domingos: 9:00–17:00 · Almuerzos: 9:00–11:30 · Comedor: 13:00–cierre · <strong>Lunes cerrado por descanso semanal</strong> — <em>"ya sabes qué día no toca venir a volar..."</em>).</p>
-              <p class="text-sm">Contenedores junto al restaurante para basura común; <strong>terminantemente prohibido tirar baterías LiPo en contenedores o en el campo</strong> (cada piloto se las lleva a casa para descargarlas en agua con sal 24-48h hasta 0V y llevarlas a un Punto Limpio; en 2027 gestionaremos un punto de recogida específico).</p>
-            </div>
-        </div>
+  <div class="max-w-5xl mx-auto px-4 pt-12 pb-16">
+    <div class="border-l-4 border-[#f5d033] pl-6 py-2 mb-10">
+      <h1 class="text-4xl font-bold text-white">EL PARQUE</h1>
+      <p class="mt-3 text-lg text-gray-300 max-w-3xl">
+        Parque para drones municipal con zonas pensadas para volar con seguridad. Esto es lo que vas a encontrar y cómo se usa.
+      </p>
     </div>
 
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-6">ZONAS</h2>
+      <div class="grid sm:grid-cols-2 gap-6">
+        {ZONAS.map((zona) => (
+          <div class="border border-[#26282E] bg-[#12141A] rounded-lg overflow-hidden">
+            <img
+              src={zona.img}
+              alt={zona.alt}
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="450"
+              class="w-full h-44 object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-mono text-xs uppercase tracking-widest text-[#f5d033] mb-1">{zona.nombre}</h3>
+              <p class="text-sm text-gray-300">{zona.linea}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
-    <div class="bg-[#12141A] border border-[#26282E] p-8 rounded-lg space-y-6">
-        <div>
-            <h4 class="font-bold uppercase text-[#f5d033] mb-2">Climatología</h4>
-            <p class="text-sm">El parque disfruta de <strong>condiciones meteorológicas muy favorables y despejadas</strong> frente a Zaragoza capital.</p>
-            <div class="mt-4 p-4 border border-[#26282E] rounded bg-[#0B0C0F] text-center font-bold text-gray-500">MÓDULO METEO AEMET · Próximamente</div>
-        </div>
-        <div class="border-t border-[#26282E] pt-6">
-            <h4 class="font-bold uppercase text-[#f5d033] mb-2">Gobernanza</h4>
-            <p class="text-sm"><strong>No es obligatorio hacerse socio de MODO 2 para venir a volar</strong> (pueden solicitar acceso tanto pilotos particulares como entidades y colectivos), pero sí es obligatoria la aprobación previa de MODO 2 y <strong>cumplir con el <a href="/#footer-legal" class="text-[#f5d033] underline hover:text-yellow-300 transition">Reglamento de Régimen Interno (RRI)</a></strong> (tarifas en estudio). Los visitantes puntuales acceden mediante <strong>pase o entrada de día</strong>, con <strong>seguro diario obligatorio únicamente si no tienen uno propio que cubra la sesión</strong>.</p>
-        </div>
-        <div class="border-t border-[#26282E] pt-6">
-            <p class="text-xs font-mono text-red-500 font-bold uppercase mb-2">Aviso de Seguridad (Radio 500 m)</p>
-            <p class="text-xs text-gray-400">QUEDA TERMINANTEMENTE PROHIBIDO despegar o volar cualquier aeronave a menos de 500 m de radio alrededor del parque sin el consentimiento expreso, registrado y verificado del Director de Pista presente. MODO 2 no cubrirá ni respaldará a nadie ante Guardia Civil, Policía u organismos públicos frente a sanciones que pueden constituir infracción, con multas de... <em>ya sabéis que las multas son con demasiados ceros.</em></p>
-        </div>
-    </div>
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">¿HAY QUE SER SOCIO PARA VOLAR?</h2>
+      <p class="text-gray-300 leading-relaxed">
+        No. Se podrá venir pagando entrada y volar sin ser socio, con aprobación previa y cumpliendo el Reglamento de Régimen Interno.
+      </p>
+      <p class="text-gray-300 leading-relaxed mt-4">
+        Pero MODO 2 no es solo parque. Vamos a liar mucho —quedadas, copas, talleres, sorteos, comunidad— y querrás formar parte de la historia. Y hacerte socio es, también, forma de agradecernos apoyo.
+      </p>
+    </section>
 
-</section>
+    <section class="mb-14 border border-[#26282E] bg-[#12141A] rounded-lg p-6">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">ESTO ES UNA OPORTUNIDAD, NO UN DERECHO</h2>
+      <p class="text-gray-300 leading-relaxed">
+        Este parque para drones existe a oportunidad que la Unión Europea y AESA están dando a comunidad. Es de todos, y se cuida entre todos.
+      </p>
+      <ul class="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed list-disc list-inside">
+        <li>Nadie vuela sin permiso para ahorrarse entrada. Si empiezan a aparecer expedientes en AESA, no pierde solo MODO 2: pierde toda comunidad oportunidad de que AESA y sector nos vean con buenos ojos.</li>
+        <li>Con tiempo aspiramos a organizar jornadas de puertas abiertas a lo largo del año, con vuelo gratuito, registro previo y plazas limitadas.</li>
+        <li>¿No pagar entrada? Escríbenos y lo estudiamos caso por caso.</li>
+        <li>Como se os ocurra aparecer con 4 drones FPV y 20 baterías a gorronear, podéis iros a más de 1 km: hay spots por los alrededores espectaculares y gratis.</li>
+      </ul>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-6">CÓMO ES UNA JORNADA</h2>
+      <ol class="space-y-2 text-gray-300 text-sm leading-relaxed list-decimal list-inside">
+        <li>Aprobación previa y RRI aceptado.</li>
+        <li>Briefing del Director de Pista.</li>
+        <li>Tandas por frecuencias de vídeo.</li>
+        <li>Vuelo, sesión y limpieza.</li>
+      </ol>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">SEGURIDAD</h2>
+      <ul class="space-y-2 text-gray-300 text-sm leading-relaxed list-disc list-inside">
+        <li>Radio de 500 m: ningún despegue fuera de pista sin consentimiento expreso del Director de Pista.</li>
+        <li>LiPo: se descargan en casa; nada en contenedores ni en campo.</li>
+        <li>Zona de contención para aeronaves superiores a C0.</li>
+      </ul>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-4">DOCUMENTOS</h2>
+      <ul class="space-y-2 text-sm">
+        <li>
+          <a href="/docs/estatutos-modo2.pdf" target="_blank" rel="noopener" class="text-[#f5d033] hover:underline">
+            Estatutos (PDF) →
+          </a>
+        </li>
+        <li class="text-gray-500">Reglamento de Régimen Interno (próximamente)</li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-2xl font-bold text-[#f5d033] mb-2">GALERÍA</h2>
+      <p class="text-xs text-gray-500 font-mono mb-6">
+        <a href="https://www.instagram.com/asociacion.modo2" target="_blank" rel="noopener" class="hover:underline">@asociacion.modo2</a>
+      </p>
+      <div class="space-y-8">
+        {GALERIA.map((item) => (
+          <div>
+            <div class="flex items-baseline gap-2 mb-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-[#f5d033]">{item.titulo}</span>
+              <span class="text-xs text-gray-500">{item.nota}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {item.fotos.map((foto) => (
+                <img
+                  src={foto.archivo}
+                  alt={foto.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width="400"
+                  height="400"
+                  class="w-full aspect-square object-cover rounded border border-[#26282E] bg-[#12141A]"
+                />
+              ))}
+              {item.clips.map((clip) => (
+                <video
+                  class="w-full aspect-square object-cover rounded border border-[#26282E] bg-[#12141A] cursor-pointer"
+                  poster={clip.poster}
+                  data-src={clip.archivo}
+                  aria-label={clip.alt}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-lazy-clip
+                ></video>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-xs text-gray-600 mt-3">Los vídeos se cargan al entrar en pantalla o al pulsarlos, para no disparar el peso de la página. Personas, solo con su permiso.</p>
+
+      <script>
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function cargaClip(video: HTMLVideoElement) {
+          if (!video.src && video.dataset.src) {
+            video.src = video.dataset.src;
+            video.load();
+          }
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const video = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) {
+                cargaClip(video);
+                if (!reduceMotion) video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            }
+          },
+          { rootMargin: '200px', threshold: 0.35 }
+        );
+
+        document.querySelectorAll<HTMLVideoElement>('[data-lazy-clip]').forEach((video) => {
+          observer.observe(video);
+          video.addEventListener('click', () => {
+            cargaClip(video);
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+          });
+        });
+      </script>
+
+      <a
+        href="/#inscripcion"
+        class="inline-block mt-10 bg-[#f5d033] text-[#090A0D] font-bold px-6 py-3 rounded hover:bg-white transition-colors"
+      >
+        Pre-reserva gratis →
+      </a>
+    </section>
+  </div>
 </SubpageLayout>
